@@ -1,4 +1,10 @@
-STRINGLAB 2.0.1 | 22 dicembre 2026
+STRINGLAB 2.0.2 | 22 dicembre 2026
+
+NOVITÀ DELLA 2.0.2
+• Cloud: StringLab indica a Firebase il sito da cui si collega. Serve quando
+  la chiave Firebase è limitata ai tuoi siti, anche per rinnovare l'accesso.
+• Se la chiave non accetta il sito, il messaggio dice quale indirizzo aggiungere.
+• Dalla 2.0.1 cambiano solo index.html e README.txt.
 
 NOVITÀ DELLA 2.0.1
 • Icone per Safari: tolta l'icona incorporata nella pagina, che Safari può non
@@ -36,8 +42,8 @@ NOVITÀ DELLA 2.0
 
 PRIMA DI AGGIORNARE
 • Esporta il JSON e chiudi le vecchie schede su tutti i dispositivi.
-  Dalla 2.0 carica nel repository tutti i file della 2.0.1.
-  Verifica che ogni dispositivo mostri 2.0.1 prima di salvare.
+  Dalla 2.0 carica nel repository tutti i file della 2.0.2.
+  Verifica che ogni dispositivo mostri 2.0.2 prima di salvare.
   Le versioni precedenti non conoscono le valutazioni salvate sulle mute
   e le perderebbero al primo salvataggio: aggiorna tutti i dispositivi.
 
@@ -76,7 +82,7 @@ AGGIORNAMENTO DALLA 1.8.0 O DA VERSIONI PRECEDENTI
    Conservalo fuori da GitHub. Se usi il cloud attendi lo stato Sincronizzato.
 2. Chiudi le vecchie schede su tutti i dispositivi. Estrai lo ZIP e carica
    i file nella radice di String-Lab, mantenendo lo stesso indirizzo.
-3. Prima di modificare i dati verifica che ogni dispositivo mostri 2.0.1.
+3. Prima di modificare i dati verifica che ogni dispositivo mostri 2.0.2.
    Le versioni precedenti potrebbero ignorare i nuovi campi o non riconoscere
    le manutenzioni senza cambio. Controlla l'archivio prima di salvare.
 4. Restano le chiavi locali e la configurazione Firebase esistenti.
@@ -137,7 +143,7 @@ SE PROVIENI DALLA 1.5.5 O DA VERSIONI PRECEDENTI
    Chiudi la vecchia versione. Conserva gli eventuali backup già scaricati.
 2. Chiudi le vecchie schede su tutti i dispositivi. Estrai lo ZIP e carica
    i file nella radice di String-Lab. Mantieni lo stesso indirizzo del sito.
-3. Controlla che l'intestazione mostri 2.0.1. Inizia da un solo dispositivo.
+3. Controlla che l'intestazione mostri 2.0.2. Inizia da un solo dispositivo.
    Verifica chitarre, mute e cambi prima di modificare o sincronizzare.
 4. Le regole personalizzate 1.5.0 restano compatibili. Se sono già attive,
    non ripubblicarle. database.rules.json è solo il modello con segnaposto.

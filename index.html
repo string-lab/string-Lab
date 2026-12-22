@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-WN/n0z+Gr06xHkFsD+eytF/kwb4GIHGn0v/dO8Fso28=' https://www.gstatic.com/firebasejs/13.5.1/ https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://www.gstatic.com; frame-src 'self' https://*.firebaseapp.com;">
+<meta name="referrer" content="strict-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-stNT+m7/lBg+9QvmoDRu7CnvsAU3iq6rls364jSunZA=' https://www.gstatic.com/firebasejs/13.5.1/ https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://www.gstatic.com; frame-src 'self' https://*.firebaseapp.com;">
 <title>StringLab · Registro strumenti</title>
 <meta name="theme-color" content="#211f1d"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StringLab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="mask-icon" href="./stringlab-mask-v16.svg" color="#f9a54e">
 <meta property="og:title" content="StringLab">
 <meta property="og:description" content="Registro chitarre, corde e manutenzione">
-<meta property="og:image" content="https://lucabazzichi.github.io/String-Lab/stringlab-mark-v16.png">
+<meta property="og:image" content="https://string-lab.github.io/string-lab/stringlab-mark-v16.png">
 <meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
 <link rel="manifest" href="./manifest-v16.webmanifest">
 <style>
@@ -579,7 +579,7 @@ main:has(#strings.active,#guitars.active) .demo-info #demoSwitch{display:none}
 <aside><div class="brand"><div class="mark"><i></i><i></i><i></i><i></i><i></i></div><div>StringLab<small>STRUMENTI · CORDE · MANUTENZIONE</small></div></div>
 <nav aria-label="Navigazione"><button data-page="home" class="active" aria-current="page"><span class="navicon">⌂</span>Panoramica</button><button data-page="changes"><span class="navicon">↻</span>Cambi corde</button><button data-page="guitars"><span class="navicon">♫</span>Chitarre</button><button data-page="strings"><span class="navicon">≋</span>Corde</button><button type="button" data-page="settings" aria-label="Impostazioni"><span class="navicon" aria-hidden="true">⚙&#xFE0E;</span><span class="settings-nav-label">Impostazioni</span></button></nav>
 <div class="asidefoot"><strong id="cloudSide">● Archivio locale</strong><br><span id="cloudSideDetail">I dati restano nel browser.</span><br>Esporta periodicamente un backup.</div></aside>
-<main><header><div><div class="eyebrow">StringLab / Registro strumenti · 2.0.1</div><div class="title-line"><h1 tabindex="-1" id="pageTitle">Panoramica</h1></div><p class="muted" id="pageSubtitle">Tieni sotto controllo le tue chitarre.</p></div><div class="clock" id="clock"></div></header>
+<main><header><div><div class="eyebrow">StringLab / Registro strumenti · 2.0.2</div><div class="title-line"><h1 tabindex="-1" id="pageTitle">Panoramica</h1></div><p class="muted" id="pageSubtitle">Tieni sotto controllo le tue chitarre.</p></div><div class="clock" id="clock"></div></header>
 <div id="storageGuard" class="panel" role="alert" hidden>
  <h2>Archivio in sola lettura</h2><p id="storageText"></p>
  <div class="inline"><button class="btn" id="storageRaw" hidden>Scarica file originale</button><button class="secondary" id="storageReload" hidden>Ricarica pagina</button><button class="secondary" data-go="settings">Impostazioni</button></div>
@@ -1693,7 +1693,7 @@ function cloudSetBase(rev,hash){
 function aligned(){
  return !!(writer&&!blocked&&!damaged&&cloudBound()&&cloudConnected&&cloudReady&&!cloudBusy&&!cloudProblem&&!cloudConflict&&cloudRemote&&cloudRemote.rev===cloudMeta.rev&&cloudRemote.hash===cloudMeta.hash&&!cloudDirty())
 }
-function cloudError(e){const code=String(e?.code||'').toLowerCase();if(code.includes('permission')||code.includes('denied'))return 'Accesso negato: verifica UID e regole del database Firebase.';if(code.includes('invalid-credential')||code.includes('wrong-password')||code.includes('user-not-found')||code.includes('invalid-login'))return 'Email o password non corretti.';if(code.includes('operation-not-allowed'))return 'Abilita Email/Password in Authentication.';return String(e?.message||e||'Problema di connessione.').slice(0,350)}
+function cloudError(e){const code=String(e?.code||'').toLowerCase();if(code.startsWith('auth/')&&(code.includes('permission-denied')||code.includes('requests-from-referer')))return 'La chiave Firebase non accetta questo sito: aggiungi '+location.origin+'/* ai siti consentiti in Google Cloud › Credenziali.';if(code.includes('permission')||code.includes('denied'))return 'Accesso negato: verifica UID e regole del database Firebase.';if(code.includes('invalid-credential')||code.includes('wrong-password')||code.includes('user-not-found')||code.includes('invalid-login'))return 'Email o password non corretti.';if(code.includes('operation-not-allowed'))return 'Abilita Email/Password in Authentication.';return String(e?.message||e||'Problema di connessione.').slice(0,350)}
 function cloudRender(){
  $('syncAlert').hidden=!!blocked||!cloudConflict||!cloudConnected||!cloudReady||page==='settings';
  if(blocked){stopStorage(blocked);return}
