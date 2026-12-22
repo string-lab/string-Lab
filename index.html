@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-WN/n0z+Gr06xHkFsD+eytF/kwb4GIHGn0v/dO8Fso28=' https://www.gstatic.com/firebasejs/13.5.1/ https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://www.gstatic.com; frame-src 'self' https://*.firebaseapp.com;">
+<title>StringLab · Registro strumenti</title>
+<meta name="theme-color" content="#211f1d"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StringLab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="./stringlab-favicon-v16.ico" type="image/x-icon" sizes="64x64 48x48 32x32 16x16">
+<link rel="icon" type="image/png" sizes="32x32" href="./stringlab-favicon-v16-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./stringlab-mark-v16-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./stringlab-touch-v16.png">
+<link rel="mask-icon" href="./stringlab-mask-v16.svg" color="#f9a54e">
+<meta property="og:title" content="StringLab">
+<meta property="og:description" content="Registro chitarre, corde e manutenzione">
+<meta property="og:image" content="https://lucabazzichi.github.io/String-Lab/stringlab-mark-v16.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<link rel="manifest" href="./manifest-v16.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#151413;--sidebar:#171615;--panel:#211f1d;--raised:#2b2723;--line:#3a342e;--text:#f4efe9;--muted:#a79c91;--accent:#f9a54e;--accent2:#c5752f;--good:#7ac8a2;--danger:#f0837a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:var(--accent)}.shell{min-height:100vh;display:grid;grid-template-columns:235px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,var(--sidebar),#1d1916);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;gap:11px;align-items:center;font-size:23px;font-weight:800;letter-spacing:-.7px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.5px}.mark{display:flex;align-items:center;gap:3px;width:30px;height:40px}.mark i{display:block;background:var(--accent);width:3px;border-radius:4px}.mark i:nth-child(1),.mark i:nth-child(5){height:13px}.mark i:nth-child(2),.mark i:nth-child(4){height:25px}.mark i:nth-child(3){height:38px}nav{display:grid;gap:5px}nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--muted);text-align:left;padding:13px;border-radius:7px;font-weight:600}nav button.active{background:#513119;color:#ffc384;box-shadow:inset 3px 0 var(--accent)}nav button:hover{background:var(--raised);color:var(--text)}.navicon{width:24px;text-align:center;font-size:18px}.asidefoot{margin-top:auto;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}.asidefoot strong{color:var(--good)}main{padding:32px;max-width:1500px;width:100%;margin:auto;min-width:0}header{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:27px}.eyebrow{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px;line-height:1.2}h2{font-size:18px;letter-spacing:-.3px}h3{font-size:15px}.muted{color:var(--muted)}.clock{font-size:12px;color:var(--muted);text-align:right}.btn,.secondary,.danger,.iconbtn{border:1px solid transparent;border-radius:7px;padding:10px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--accent);color:#28180a;text-decoration:none}.btn:hover{background:#ffc385}.secondary,.iconbtn{background:var(--raised);border-color:var(--line);color:var(--text)}.secondary:hover,.iconbtn:hover{border-color:var(--accent)}.danger{background:#3d2523;color:#ffaea6;border-color:#603633}.danger:hover{border-color:var(--danger)}.iconbtn{padding:6px 10px;font-size:12px}.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}.panel,.metric{border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,var(--panel),#1e1c1a);padding:20px;min-width:0}.metric{display:flex;align-items:center;gap:16px}.metric .symbol{border-radius:9px;color:var(--accent);background:#49301e;padding:12px;font-size:22px;line-height:1}.metric strong{display:block;font-size:25px;line-height:1.25;word-break:break-word}.metric .smallvalue{font-size:14px}.metric span{color:var(--muted);font-size:12px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}.columns{grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr)}.stack{display:grid;gap:16px;align-content:start}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:600;color:var(--muted)}th,td{padding:12px 9px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td.wrap{white-space:normal;min-width:150px;overflow-wrap:anywhere}.empty{color:var(--muted);padding:30px 12px;text-align:center;border:1px dashed var(--line);border-radius:8px}.status{border-radius:5px;padding:5px 8px;font-size:11px;font-weight:700;white-space:nowrap;display:inline-block}.green{background:#233b30;color:#95d8b6}.yellow{background:#42381c;color:#f6cb70}.red{background:#462522;color:#ff9a91}.neutral{background:#34302c;color:#c5b9ac}.cards{grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}.instrument{padding:0;overflow:hidden}.photo{height:170px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#423021,#1c1a18);font-size:48px;color:var(--accent);overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain;display:block}.instrumentbody{padding:17px;display:grid;gap:10px}.instrumentbody p{overflow-wrap:anywhere}.inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.push{margin-left:auto}.chart{display:grid;gap:12px;min-height:135px}.barrow{display:grid;grid-template-columns:minmax(90px,130px) minmax(70px,1fr) 35px;align-items:center;gap:10px}.barrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track{height:22px;border-radius:4px;background:#312b26;overflow:hidden}.fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#ac5d29,#ffb76a)}.chartlegend{font-size:11px;color:var(--muted)}.categorychart{display:grid;gap:10px}.categoryline{display:flex;align-items:center;gap:12px}.categoryline label{width:125px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis}.categoryline .dots{display:flex;gap:5px;flex-wrap:wrap}.dot{display:inline-block;padding:6px 10px;border-radius:4px;background:#684425;color:#ffd2a5;font-size:12px}.backupactions{display:flex;gap:8px;flex-wrap:wrap}.settings{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-top:12px}label.field{display:grid;gap:6px;color:var(--muted);font-size:12px;font-weight:600}input,textarea,select{background:#191715;color:var(--text);padding:10px;border:1px solid var(--line);border-radius:6px;width:100%;min-width:0}textarea{resize:vertical;min-height:88px}dialog{border:1px solid var(--line);border-radius:14px;background:#251f1b;color:var(--text);width:min(540px,calc(100% - 24px));padding:24px;box-shadow:0 20px 70px #0008}dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}form{display:grid;gap:15px}.formhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}.formactions{display:flex;justify-content:flex-end;gap:9px;margin-top:8px}.toast{position:fixed;bottom:22px;right:22px;z-index:5;max-width:min(400px,90vw);border:1px solid var(--accent);background:#392818;color:var(--text);padding:12px 18px;border-radius:8px;display:none}.toast.show{display:block}.notice{font-size:12px;color:var(--muted)}.photoPreview{max-height:120px;max-width:100%;object-fit:contain;display:none}.search{max-width:330px}.toptools{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:16px}.shoplinks{display:flex;gap:9px;flex-wrap:wrap}.shoplinks a{background:#292420;border:1px solid var(--line);border-radius:6px;padding:7px 10px;text-decoration:none;font-size:12px}.shoplinks a:hover{border-color:var(--accent)}
+@media(max-width:1050px){.columns{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:14px;gap:10px}.metric .symbol{font-size:16px;padding:8px}main{padding:23px}}@media(max-width:720px){.shell{display:block}aside{height:auto;position:sticky;z-index:2;padding:10px 12px;gap:10px}.brand{font-size:19px}.mark{height:28px}.mark i:nth-child(3){height:25px}.mark i:nth-child(2),.mark i:nth-child(4){height:18px}.brand small,.asidefoot{display:none}nav{display:flex;overflow:auto;gap:3px}nav button{width:auto;white-space:nowrap;padding:9px;font-size:12px}.navicon{display:none}main{padding:16px}.metrics{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:span 2}.metric strong{font-size:22px}header{align-items:flex-start}h1{font-size:26px}.clock{display:none}.panel{padding:15px}.instrument{padding:0}.cards{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}}
+
+/* Studio musicale 1.1 — centered and consistently aligned layout */
+.shell{grid-template-columns:224px minmax(0,1fr)}
+aside{padding:27px 15px}
+main{align-self:start;margin:0 auto;padding:32px clamp(22px,3vw,48px) 42px;max-width:1380px}
+header{margin-bottom:26px;min-height:84px;align-items:center}
+.eyebrow{margin-bottom:5px}
+header h1{margin-bottom:4px}
+.clock{line-height:1.55;max-width:210px}
+.clock[hidden]{display:none}
+.metrics{gap:16px;align-items:stretch}
+.metric{min-height:104px;position:relative;align-items:center}
+.metric>div:last-of-type{min-width:0}
+.metric .smallvalue{font-size:15px;line-height:1.45}
+.metriclink{margin-left:auto;background:transparent;color:var(--accent);border:0;font-size:26px;padding:0 4px;line-height:1}
+.dashboard-grid,.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.dashboard-panel,.settings-panel{min-width:0;display:flex;flex-direction:column;gap:12px}
+.dashboard-panel>.sectionhead,.settings-panel>.sectionhead{margin-bottom:0;min-height:40px}
+.dashboard-panel>.sectionhead h2{flex:1}
+.dashboard-panel>.sectionhead .btn,.dashboard-panel>.sectionhead .secondary{padding:8px 11px;font-size:12px;white-space:nowrap}
+.dashboard-panel .empty{min-height:118px;display:grid;place-items:center;justify-content:center;text-align:center;padding:20px}
+.dashboard-panel .tablewrap{width:100%}
+.dashboard-panel table th,.dashboard-panel table td{padding:10px 6px}
+.dashboard-panel table th{font-size:10px}
+.recent-panel table{font-size:13px}
+.maintenance-result{margin-top:0}
+.status-panel #statusList>div.inline:last-child{border-bottom:0!important}
+.settings-grid .panel{padding:24px}
+.settings-panel .sectionhead{align-items:flex-start}
+.settings-panel .sectionhead p{font-size:12px;line-height:1.4;margin-top:3px}
+.setting-icon{font-size:20px;line-height:1;color:var(--accent);background:#49301e;border-radius:8px;width:38px;height:38px;display:grid;place-items:center;flex-shrink:0}
+.parameter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.legend{display:grid;gap:8px;padding:14px;background:#1a1816;border:1px solid var(--line);border-radius:8px}
+.legend>div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.settings-panel .notice{line-height:1.55}
+.settings-toolbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 0 6px}.settings-toolbar .settings-buttons{padding-top:0;margin:0 0 0 auto}.settings-buttons{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.toggle-control{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.toggle-control small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.toggle-control input{width:19px;height:19px;accent-color:var(--accent);flex-shrink:0}
+.backup-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;background:#1a1816;border:1px solid var(--line);border-radius:8px;flex-wrap:wrap}
+.archive-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.archive-summary>div{text-align:center;background:#1a1816;border:1px solid var(--line);border-radius:8px;padding:12px 6px}
+.archive-summary strong{display:block;font-size:22px}
+.archive-summary small{display:block;color:var(--muted)}
+.danger-zone{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.toptools{align-items:center}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));align-items:stretch}
+.instrumentbody{height:calc(100% - 170px);grid-template-rows:auto auto 1fr auto auto}
+.instrumentbody .inline{align-self:end}
+@media(min-width:1200px){.dashboard-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
+@media(max-width:1100px){.dashboard-grid,.settings-grid{grid-template-columns:1fr}.dashboard-panel{min-height:auto}.metrics{gap:12px}.metric{padding:14px}.metric .symbol{padding:9px}}
+@media(max-width:720px){.shell{display:block}main{padding:18px 14px 28px}aside{padding:10px 10px 8px}nav{scrollbar-width:thin}nav button{padding:9px 10px}header{min-height:0;margin-bottom:20px}header h1{font-size:28px}.metrics{gap:10px;margin-bottom:14px}.metric{min-height:84px}.metric:last-child{grid-column:span 2}.dashboard-grid,.settings-grid{gap:12px}.dashboard-panel,.settings-grid .panel{padding:16px}.dashboard-panel .sectionhead{min-height:34px}.parameter-grid{gap:8px}.settings-toolbar{align-items:stretch}.settings-toolbar .settings-buttons{margin:0;width:100%}.settings-buttons{justify-content:stretch}.settings-buttons button{flex:1}.archive-summary{gap:5px}.cards{grid-template-columns:repeat(auto-fill,minmax(min(165px,100%),1fr))}}
+@media(max-width:380px){.parameter-grid{grid-template-columns:1fr}.metric .symbol{display:none}.dashboard-panel .sectionhead{align-items:flex-start}}
+
+
+.editor-notice{background:#47311e;border:1px solid #86592b;color:#ffd2a5;padding:10px 12px;border-radius:7px;font-size:13px}.editor-notice[hidden]{display:none}.guitar-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(108px,100%),1fr));gap:9px;align-items:stretch;width:100%}
+.picker-field{gap:9px;min-width:0}.picker-title,.guitar-fieldset legend{font-size:12px;color:var(--muted);font-weight:600}
+.guitar-tile,.guitar-radio>span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px;min-width:0;padding:12px 9px;border:1px solid var(--line);border-radius:8px;background:#1a1816;color:var(--text);font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere;transition:background .15s,border-color .15s,box-shadow .15s}
+.guitar-tile:hover,.guitar-radio:hover>span{border-color:var(--accent);background:#30241a}
+.guitar-tile.selected,.guitar-radio>input:checked+span{border-color:var(--accent);background:#513119;color:#ffc384;box-shadow:inset 0 0 0 1px var(--accent)}
+.guitar-radio{position:relative;display:grid;cursor:pointer;min-width:0}.guitar-radio>input{position:absolute;opacity:0;width:1px;height:1px;left:8px;top:8px;padding:0;margin:0}.guitar-radio>input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.guitar-fieldset{border:0;padding:0;margin:0;min-width:0}.guitar-fieldset legend{padding:0 0 8px}
+.change-filter{padding:12px 0 16px}.change-filter .guitar-tiles{grid-template-columns:repeat(auto-fill,minmax(min(112px,100%),1fr))}
+.photo-edit{position:relative;display:grid;place-items:center;min-height:135px;max-height:230px;border:1px solid var(--line);border-radius:9px;background:#171513;overflow:hidden;padding:7px}
+.photo-edit[hidden],.photo-problem[hidden],.photoPreview[hidden]{display:none!important}.photo-edit .photoPreview{display:block;width:100%;height:auto;max-height:214px;object-fit:contain}
+.photo-trash{position:absolute;top:9px;right:9px;z-index:1;display:grid;place-items:center;width:39px;height:39px;border:1px solid #88443a;border-radius:8px;background:#301c1a;color:#ffaea6;font-size:21px;line-height:1;box-shadow:0 2px 9px #0006}
+.photo-trash:hover{background:#71332c;color:white}.photo-trash:focus-visible{outline:2px solid var(--accent)}
+.photo-problem{color:var(--muted);font-size:13px;margin:20px;text-align:center}
+@media(hover:hover) and (pointer:fine){.photo-trash{opacity:0;transition:opacity .15s}.photo-edit:hover .photo-trash,.photo-edit:focus-within .photo-trash{opacity:1}}
+@media(max-width:720px){.guitar-tiles,.change-filter .guitar-tiles{grid-template-columns:repeat(auto-fill,minmax(min(98px,100%),1fr))}.guitar-tile,.guitar-radio>span{min-height:76px}dialog{max-height:calc(100% - 24px);overflow:auto}}
+
+
+.archive-tools{display:flex;align-items:center;gap:12px;flex:1;min-width:0;flex-wrap:wrap}
+.archive-tools>.search{flex:1;min-width:180px;max-width:330px}
+.sort-control{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted);font-size:12px;font-weight:600}
+.sort-control select{width:auto;max-width:100%;font-size:13px;font-weight:600;padding:10px 12px}
+@media(max-width:720px){.archive-tools{flex-basis:100%}.archive-tools>.search{min-width:140px;max-width:none}.sort-control{flex-wrap:wrap}.sort-control select{padding:9px 10px}}
+@media(max-width:440px){.archive-tools>.search{flex-basis:100%}.sort-control{width:100%}.sort-control select{flex:1;width:auto}.toptools>[data-action]{width:100%}}
+
+
+/* Guitar descriptions: compact by default, full text on demand. */
+.guitar-description{min-width:0;align-self:start}
+.instrumentbody .guitar-note{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;max-height:4.5em;overflow:hidden}
+.instrumentbody .guitar-note.expanded{max-height:none;overflow:visible}
+/* Fade only genuinely clipped descriptions, not short or expanded notes. */
+.instrumentbody .guitar-note.is-truncated:not(.expanded){-webkit-mask-image:linear-gradient(to bottom,#000 64%,transparent 100%);mask-image:linear-gradient(to bottom,#000 64%,transparent 100%)}
+.note-toggle{display:block;margin:4px 0 0 auto;padding:5px 0;min-height:26px;border:0;border-radius:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;font-size:12px;line-height:1.4;text-align:right}
+.note-toggle:hover{background:transparent;text-decoration:underline;color:var(--accent)}
+
+.note-toggle[hidden]{display:none!important}
+
+/* Dashboard string status — instrument thumbnail beside the name. */
+.status-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.status-row:last-child{border-bottom:0}
+.status-thumb{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--raised);font-size:22px;color:var(--accent)}
+.status-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.status-info{flex:1;min-width:0}
+.status-info strong,.status-info .muted{display:block;overflow-wrap:anywhere}
+.status-info .muted{font-size:12px;margin-top:3px}
+.status-row>.status{flex-shrink:0;white-space:nowrap}
+@media(max-width:440px){.status-row{gap:9px}.status-thumb{width:40px;height:40px;flex-basis:40px}.status-row>.status{font-size:10px;padding:4px 7px}}
+/* Private optional cloud settings, visually consistent with the local archive. */
+.cloud-panel{grid-column:1/-1}
+.cloud-panel [hidden]{display:none!important}
+.cloud-status{padding:10px 12px;border:1px solid var(--line);background:var(--raised);border-radius:8px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.cloud-status.cloud-good{color:var(--good);border-color:#315645}
+.cloud-status.cloud-bad{color:#ffd2a5;border-color:#86592b}
+.cloud-section{margin-top:16px;display:grid;gap:10px}
+.cloud-section textarea{min-height:110px;font:12px/1.5 ui-monospace,SFMono-Regular,monospace}
+.cloud-login{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cloud-login .inline{grid-column:1/-1}
+.cloud-choice{border:1px solid #86592b;background:#2d241d;border-radius:8px;padding:14px}
+.cloud-panel .field{min-width:0}
+.cloud-panel .backup-meta{margin:0}
+@media(max-width:650px){.cloud-login{grid-template-columns:1fr}.cloud-panel .inline{flex-wrap:wrap}}
+/* Extended dashboard and detail views */
+.status-info .usage{margin-top:7px;min-width:0}
+.usage-track{height:5px;border-radius:8px;overflow:hidden;background:var(--line)}
+.usage-fill{height:100%;border-radius:8px;background:var(--accent)}
+.usage-fill.green{background:var(--good)}
+.usage-fill.yellow{background:#e2af50}
+.usage-fill.red{background:var(--danger)}
+.usage-label{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:4px}
+.status-row{align-items:flex-start}.status-row>.status{margin-top:4px}.status-thumb{margin-top:2px}
+.instrument{display:flex;flex-direction:column}.instrument .photo{flex-shrink:0}
+.instrumentbody{height:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.instrumentbody>.inline{align-self:stretch;margin-top:auto}
+.review-summary{color:var(--muted);font-size:12px;font-weight:600;white-space:normal}
+.rating-star{color:var(--accent)}
+.detail-dialog{width:min(650px,calc(100% - 24px));max-height:calc(100dvh - 28px);overflow:auto}
+.detail-dialog .formhead{margin-bottom:16px;gap:12px}.detail-dialog .formhead h2{overflow-wrap:anywhere}
+.tech-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detail-section{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:15px}
+.rate-field{margin:0;padding:0;border:0;display:grid;grid-template-columns:minmax(90px,1fr) max-content;align-items:center;gap:6px}
+.rate-field legend{font-size:13px;font-weight:600;padding:0 0 3px;color:var(--muted)}
+.rate-stars{display:flex;align-items:center;gap:3px;grid-column:1/-1}
+.rate-option{position:relative;cursor:pointer;min-width:36px;min-height:36px;display:grid;place-items:center}
+.rate-option input{position:absolute;width:1px;height:1px;opacity:0}
+.rate-option span{border:1px solid var(--line);border-radius:7px;display:grid;place-items:center;width:34px;height:34px;font-size:20px;color:var(--muted);background:var(--raised)}
+.rate-option.marked span{color:var(--accent)}.rate-option input:checked+span{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.rate-option input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.review-overview{padding:10px 0}.review-overview .review-summary{font-size:16px;color:var(--text)}
+.review-means{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:6px}
+.review-means>div{display:grid;gap:3px;padding:10px;background:var(--raised);border:1px solid var(--line);border-radius:8px;text-align:center;font-size:12px}
+.review-list{display:grid;gap:10px;margin-top:16px}
+.review-entry{padding:12px;border:1px solid var(--line);border-radius:8px;display:grid;gap:8px}.review-entry>.iconbtn{justify-self:end}
+.review-entry .muted{font-size:12px}.review-values{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.review-values strong{color:var(--text)}.review-notes{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:var(--text)}
+.history-panel{grid-column:1/-1}.history-list{display:grid;gap:8px}.history-row{padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--raised);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.history-counts{font-size:12px;color:var(--muted)}.history-row .inline{margin-left:auto}
+.appearance-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:500px){.tech-grid,.appearance-preview{grid-template-columns:1fr}.rate-stars{gap:2px}.rate-option{min-width:34px}.history-row .inline{margin-left:0}}
+/* Keep the original dark amber look when no customization is selected. */
+:root{--surface-deep:#1a1816;--input-bg:#191715;--dialog-bg:#251f1b;--panel-end:#1e1c1a;--sidebar-end:#1d1916;--track-bg:#312b26;--photo-start:#423021;--photo-end:#1c1a18;--link-bg:#292420;--accent-bg:#49301e;--accent-active:#513119;--accent-active-text:#ffc384;--accent-hover:#ffc385;--accent-soft:#30241a;--chart-start:#ac5d29;--chart-end:#ffb76a;--dot-bg:#684425;--dot-text:#ffd2a5;--btn-text:#28180a;--card-min:250px;--mobile-card-min:165px;--photo-height:170px}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f1ed;--sidebar:#fffdfb;--panel:#fffdfb;--raised:#f1ece6;--line:#d8d0c7;--text:#312a25;--muted:#665d56;--accent:#96460c;--accent2:#b66d36;--good:#23744f;--danger:#a8352c;--surface-deep:#f8f5f1;--input-bg:#fff;--dialog-bg:#fffdfb;--panel-end:#faf7f3;--sidebar-end:#f4eee8;--track-bg:#ece3d9;--photo-start:#f6e8d9;--photo-end:#eee9e4;--link-bg:#f7f0e9;--accent-bg:#f6e5d4;--accent-active:#f5e1cd;--accent-active-text:#873b08;--accent-hover:#8f410a;--accent-soft:#eee1d4;--chart-start:#c27132;--chart-end:#e5a667;--dot-bg:#f6e4d6;--dot-text:#874309;--btn-text:#fff}
+:root[data-accent="blue"]{--accent:#70aaff;--accent2:#4876ba;--accent-bg:#24364e;--accent-active:#253b60;--accent-active-text:#c0d8ff;--accent-hover:#a0c8ff;--accent-soft:#233043;--chart-start:#4476b7;--chart-end:#94c3ff;--dot-bg:#2e4b74;--dot-text:#d4e5ff;--btn-text:#13263e}
+:root[data-accent="teal"]{--accent:#57d3c2;--accent2:#2e9e91;--accent-bg:#1e403b;--accent-active:#204c44;--accent-active-text:#b7f4e7;--accent-hover:#98e9dd;--accent-soft:#20332f;--chart-start:#238c80;--chart-end:#80e1d4;--dot-bg:#295c54;--dot-text:#d5fff3;--btn-text:#14312b}
+:root[data-accent="purple"]{--accent:#c5a5fa;--accent2:#8861bc;--accent-bg:#3e2e51;--accent-active:#49335f;--accent-active-text:#e5d3ff;--accent-hover:#dfc5ff;--accent-soft:#382b46;--chart-start:#9068ce;--chart-end:#d8bfff;--dot-bg:#523a71;--dot-text:#ecdfff;--btn-text:#302144}
+:root[data-theme="light"][data-accent="blue"]{--accent:#265ca3;--accent2:#326dbd;--accent-bg:#e2efff;--accent-active:#dfebfb;--accent-active-text:#17447d;--accent-hover:#19477f;--accent-soft:#e3eaf3;--chart-start:#4077bc;--chart-end:#8cb5e9;--dot-bg:#e0eafa;--dot-text:#244b7d;--btn-text:#fff}
+:root[data-theme="light"][data-accent="teal"]{--accent:#166e61;--accent2:#247f71;--accent-bg:#d6eee7;--accent-active:#d9efe8;--accent-active-text:#0c594e;--accent-hover:#10594f;--accent-soft:#e0ede8;--chart-start:#238a79;--chart-end:#7ac6b9;--dot-bg:#d5eee7;--dot-text:#12584e;--btn-text:#fff}
+:root[data-theme="light"][data-accent="purple"]{--accent:#7141a7;--accent2:#8955bc;--accent-bg:#eee3fc;--accent-active:#eee4f9;--accent-active-text:#5b2d8e;--accent-hover:#5c328c;--accent-soft:#eee7f6;--chart-start:#9068ce;--chart-end:#c2a4e7;--dot-bg:#efe5fb;--dot-text:#5b358d;--btn-text:#fff}
+:root[data-card-size="compact"]{--card-min:200px;--mobile-card-min:145px;--photo-height:135px}
+:root[data-card-size="large"]{--card-min:315px;--mobile-card-min:240px;--photo-height:220px}
+aside{background:linear-gradient(180deg,var(--sidebar),var(--sidebar-end))}
+.panel,.metric{background:linear-gradient(145deg,var(--panel),var(--panel-end))}
+nav button.active,.guitar-tile.selected,.guitar-radio>input:checked+span{background:var(--accent-active);color:var(--accent-active-text)}
+.btn{background:var(--accent);color:var(--btn-text)}.btn:hover{background:var(--accent-hover)}
+.metric .symbol,.setting-icon{background:var(--accent-bg)}
+.guitar-tile:hover,.guitar-radio:hover>span{background:var(--accent-soft)}
+.guitar-tile,.guitar-radio>span,.legend,.backup-meta,.archive-summary>div{background:var(--surface-deep)}
+input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-bg)}
+.track{background:var(--track-bg)}.fill{background:linear-gradient(90deg,var(--chart-start),var(--chart-end))}
+.dot{background:var(--dot-bg);color:var(--dot-text)}.shoplinks a{background:var(--link-bg)}
+.photo{background:radial-gradient(ellipse at 50% 20%,var(--photo-start),var(--photo-end));height:var(--photo-height)}
+.photo-edit{background:var(--surface-deep)}.mark i{background:#f9a54e}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(var(--card-min),100%),1fr))}
+@media(max-width:720px){.cards{grid-template-columns:repeat(auto-fill,minmax(min(var(--mobile-card-min),100%),1fr))}}
+:root[data-theme="light"] .status.green{background:#e2f2e7;color:#175c3b}
+:root[data-theme="light"] .status.yellow{background:#f8edcc;color:#785610}
+:root[data-theme="light"] .status.red{background:#f8e1de;color:#8e2c29}
+:root[data-theme="light"] .status.neutral{background:#e8e2db;color:#61574d}
+:root[data-theme="light"] .danger{background:#fae3e0;color:#932d27;border-color:#e3a9a4}
+:root[data-theme="light"] .toast,:root[data-theme="light"] .cloud-choice,:root[data-theme="light"] .editor-notice{background:#f7e9d8;color:#74400b}
+:root[data-theme="light"] .cloud-status.cloud-bad{color:#884509}
+
+
+/* Distinguish an unfilled pickup position from a position that does not exist. */
+.pickup-grid{display:grid;gap:8px}
+.pickup-row{display:flex;align-items:end;gap:12px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-deep);min-width:0}
+.pickup-model{flex:1;min-width:0}
+.pickup-model input:disabled{opacity:.5;cursor:not-allowed}
+.pickup-absent{display:flex;align-items:center;gap:7px;flex-shrink:0;min-height:40px;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer}
+.pickup-absent input{width:17px;height:17px;accent-color:var(--accent);margin:0;flex-shrink:0}
+.legacy-tech{padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
+.legacy-tech summary{cursor:pointer;font-weight:600}
+.legacy-tech[open] .notice{margin:8px 0}
+@media(max-width:440px){.pickup-row{align-items:stretch;flex-direction:column;gap:4px}.pickup-absent{min-height:28px;align-self:flex-end}}
+
+/* Always-visible technical specifications in the instrument card. */
+#guitarCards{align-items:stretch}
+.guitar-tech-card{min-width:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0 12px}
+.guitar-tech-head{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.guitar-tech-head h3{font-size:14px;color:var(--text);font-weight:700}
+.guitar-tech-edit{border:0;background:transparent;color:var(--accent);font-family:inherit;font-size:12px;font-weight:600;line-height:1.5;padding:6px 0;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;border-radius:4px}
+.guitar-tech-edit:hover{text-decoration:underline}
+.guitar-tech-grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:9px;margin:9px 0 0}
+.guitar-tech-item{min-width:0;overflow-wrap:anywhere;margin:0}
+.guitar-tech-row{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.guitar-tech-grid dt{font-size:11px;line-height:1.35;color:var(--muted)}
+.guitar-tech-grid dd{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--text);white-space:pre-wrap}
+.guitar-tech-grid dd.tech-absent{color:var(--muted)}
+.guitar-tech-empty{font-size:12px;color:var(--muted);margin:7px 0 0}
+.guitar-description h3{color:var(--muted);font-size:12px;font-weight:600;margin-bottom:4px}
+@media(max-width:500px){#guitarCards{grid-template-columns:minmax(0,1fr)}}
+@media(pointer:coarse){.guitar-tech-edit{min-height:44px}}
+
+/* Three complete rows of technical specifications, with an independent inline disclosure. */
+.guitar-tech-grid:not(.expanded)>.guitar-tech-row:nth-child(n+4){display:none}
+.guitar-tech-grid:not(.expanded) dt{max-height:2.7em;overflow:hidden}
+.guitar-tech-grid:not(.expanded) dd{max-height:2.9em;overflow:hidden}
+.guitar-tech-grid.more-rows:not(.expanded)>.guitar-tech-row:nth-child(3),
+.guitar-tech-grid:not(.expanded) .tech-clipped{-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 100%);mask-image:linear-gradient(to bottom,#000 58%,transparent 100%)}
+#guitarCards .instrumentbody>.guitar-card-heading,#guitarCards .instrumentbody>.guitar-tech-card,#guitarCards .instrumentbody>.guitar-description,#guitarCards .instrumentbody>.guitar-card-meta{min-width:0;flex-shrink:0;align-self:stretch}
+.guitar-card-heading{display:grid;gap:5px;align-content:start}
+.guitar-card-heading h2{overflow-wrap:anywhere;line-height:1.28}
+.guitar-card-meta{display:grid;gap:9px;align-content:start}
+.guitar-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:auto;align-self:stretch}
+.guitar-actions .iconbtn{width:100%;min-width:0;min-height:34px;text-align:center;padding:7px 5px;white-space:normal;overflow-wrap:anywhere}
+@media(pointer:coarse){.guitar-actions .iconbtn,.guitar-tech-toggle{min-height:44px}}
+
+/* Only the navigation item changes on phone-width screens. */
+@media(max-width:500px){
+ aside nav{gap:2px;align-items:center}
+ aside nav button{min-height:44px;flex:1 0 auto;padding:0 3px;justify-content:center;gap:0}
+ aside nav button[data-page="settings"]{flex:0 0 44px;width:44px;height:44px;padding:0}
+ aside nav button[data-page="settings"] .settings-nav-label{display:none}
+ aside nav button[data-page="settings"] .navicon{display:block;width:auto;font-size:21px;line-height:1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Symbol",sans-serif}
+ aside nav button:focus-visible{outline-offset:-3px}
+}
+@media(max-width:350px){
+ aside nav button{font-size:11px;padding-inline:1px}
+}
+#syncAlert[hidden]{display:none!important}#syncAlert p{margin:10px 0 15px;line-height:1.55}#syncAlert,#storageGuard{border-color:var(--accent);margin-bottom:18px}#storageText{margin:10px 0 15px;line-height:1.55}
+#storageGuard[hidden],#storageGuard button[hidden],#cloudDownload[hidden]{display:none!important}
+/* StringLab 1.6 */
+.period-control{display:inline-flex;position:relative;align-items:center;color:var(--accent);max-width:100%}
+.period-control svg{position:absolute;right:9px;pointer-events:none}
+.period-control select{appearance:none;-webkit-appearance:none;cursor:pointer;background:var(--accent-soft);color:var(--accent);font-weight:600;line-height:1.28;font-size:.875rem;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:7px 30px 7px 11px;width:auto;max-width:100%}
+.period-control select:focus-visible,.more-change:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.metric-period{margin-left:auto}
+.change-metric{flex-wrap:wrap;gap:8px 14px}
+.change-metric .metric-copy{min-width:0;flex:1}
+.change-metric .metric-copy span{display:block;line-height:1.35}
+.range-label{margin:0;color:var(--muted);font-size:.875rem}
+#homeRange{margin-top:-8px}
+#homeChart{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;padding:10px 0;min-width:0}
+#homeChart .empty{flex:1}
+.chart-ring{position:relative;flex:0 1 152px;min-width:0}
+.chart-ring svg{display:block;width:100%;height:auto}
+.chart-ring div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center}
+.chart-ring strong{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.08;letter-spacing:-.03em}
+.chart-ring span{color:var(--muted);font-size:.875rem}
+.chart-legend,.log-list{margin:0;padding:0;list-style:none;min-width:0}
+.chart-legend{flex:1 1 226px;display:grid;gap:14px}
+.chart-legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto 4.1em;align-items:baseline;gap:10px;font-size:.95rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.chart-legend i{border-radius:50%;width:10px;height:10px}
+.chart-legend span,.set-title h3,.log-main,.log-main p,.instrumentbody h2,#menuInfo,.status-info>strong,.status-info>.muted{white-space:normal;overflow-wrap:anywhere;word-break:normal;max-width:100%;min-width:0}
+.chart-legend b{font-size:1rem}
+.chart-legend small{color:var(--muted);text-align:right;font-size:.875rem}
+#categoryChart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px;margin-top:18px}
+.set-group{min-width:0;padding:18px;background:var(--surface-deep);border-radius:12px;border:1px solid var(--line)}
+.set-title{display:flex;gap:10px;justify-content:space-between;align-items:baseline}
+.set-title h3{margin:0;font-size:1rem;color:var(--text);line-height:1.35;text-transform:none;letter-spacing:normal}
+.set-title span{color:var(--muted);white-space:nowrap;font-size:.875rem}
+.stack-bar{display:flex;overflow:hidden;height:12px;border-radius:6px;margin:17px 0 20px}
+.stack-bar i+i{box-shadow:inset 2px 0 var(--surface-deep)}
+.chart-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kind-badge{align-self:flex-start;background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:6px;font-size:.8125rem;font-weight:600}
+.guitar-card-heading .kind-badge{display:inline-block;justify-self:start;margin-bottom:4px}
+.kind-box{min-width:0}
+.kind-box select,.sort-control select{font-size:.875rem;min-height:42px}
+#techForm [hidden]{display:none!important}
+#techForm h3{margin:3px 0 8px}
+#techForm .field,#editForm .field{font-size:.875rem}
+#techForm input,#techForm select,#editForm input,#editForm select,#editForm textarea{font-size:1rem}
+#techForm .field,#editForm .field,#fields{min-width:0}
+#techForm .tech-grid,#techForm .detail-section{min-width:0}
+#detailTitle{overflow-wrap:anywhere}
+.log-list{container-type:inline-size}
+.log-list>li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center}
+.log-list>li:last-child{border-bottom:0}
+.log-main,.log-date{display:grid;gap:4px;justify-items:start;min-width:0}
+.log-main strong{font-size:1rem}
+.log-main span{font-size:.9375rem;color:var(--muted);min-width:0}
+.log-main p{margin:4px 0 0;font-size:.875rem;white-space:pre-wrap}
+.log-date time{font-size:.875rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.log-actions{display:flex;align-items:center;gap:6px}
+.more-change{display:grid;place-items:center;min-height:44px;min-width:44px;color:var(--muted);background:transparent;border:0;border-radius:9px}
+.more-change:hover{background:var(--raised);color:var(--text)}
+.log-actions .iconbtn{font-size:.875rem;padding:9px 10px;min-height:42px}
+#changeActions{max-width:380px;padding:22px}
+#changeActions h2{margin:0 0 4px}
+#menuInfo{margin:0 0 18px;font-size:.94rem;color:var(--muted)}
+#changeActions button{display:flex;width:100%;align-items:center;justify-content:center;background:var(--raised);font-size:1rem;font-weight:600;min-height:48px;color:var(--text);border:1px solid var(--line);border-radius:10px;margin-top:8px}
+#changeActions #deleteChange{color:var(--danger)}
+#changeActions #dismissChange{margin-top:16px;background:transparent}
+#changeActions button:hover{border-color:var(--accent)}
+#changeActions::backdrop{background:#0009}
+.recent-table td:nth-child(-n+2){white-space:normal;overflow-wrap:anywhere;min-width:84px}
+.recent-panel{container-type:inline-size}
+@container(max-width:540px){
+ .log-list>li{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 12px}
+ .log-date{justify-items:end}
+ .log-actions{grid-column:1/-1;justify-content:space-between}
+ .recent-table,.recent-table tbody{display:block}
+ .recent-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .recent-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .recent-table tr:last-child{border-bottom:none}
+ .dashboard-panel .recent-table td{padding:0;border:0;min-width:0}
+ .recent-table td:first-child{font-weight:600;font-size:.94rem}
+ .recent-table td:nth-child(2){grid-row:2;grid-column:1;color:var(--muted);font-size:.875rem}
+ .recent-table td:nth-child(n+3){justify-self:end}
+}
+@media(max-width:900px){.change-metric .symbol{display:none}.change-metric .metric-copy{flex:1 1 94px}.metric-period{margin-left:0}}
+@media(max-width:720px){
+ .metrics .metric{padding:13px 12px}
+ .change-metric .metric-copy{flex:1 1 100%}
+ .period-control select{min-height:44px}
+ .kind-box{flex:1}
+ .set-group{padding:15px}
+ .chart-legend li{gap:8px;grid-template-columns:10px minmax(0,1fr) auto 3.65em}
+ #changeActions{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:none;max-height:90dvh;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+}
+@media(max-width:440px){
+ .kind-box{flex-basis:100%}
+ .archive-tools{gap:8px}
+ .metrics .metric .symbol{display:none}
+ .chart-tools{width:100%;justify-content:space-between}
+ .chart-tools .secondary{font-size:.875rem;padding:9px}
+ .chart-legend li{font-size:.9rem}
+ #homeChart{gap:22px}
+ #categoryChart .set-group{border:none;background:none;padding:6px 0 15px;border-bottom:1px solid var(--line);border-radius:0}
+ #categoryChart .set-group:last-child{border-bottom:0;padding-bottom:0}
+ .set-title h3{font-size:1rem}
+}
+#home .service-panel{grid-column:1/-1;min-height:auto;gap:8px}
+.service-panel .sectionhead{align-items:center}
+.service-panel .sectionhead h2{flex:auto}
+.service-panel select{width:auto;max-width:min(100%,320px);min-height:42px}
+.service-list{list-style:none;padding:0;margin:0}
+.service-list li{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1.8fr);gap:10px 18px;align-items:baseline;border-top:1px solid var(--line);padding:13px 0}
+.service-list time,.service-list strong{font-size:.92rem}
+.service-list time{color:var(--muted);font-variant-numeric:tabular-nums}
+.service-list strong,.service-list li>div{min-width:0;overflow-wrap:anywhere}
+.service-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem}
+.also-changed{color:var(--accent);font-size:.82rem}
+#openHistory{align-self:flex-end;background:transparent;color:var(--accent);min-height:44px;font-weight:600;border:0;padding:6px 0}
+#openHistory:hover{text-decoration:underline}
+.activity-filter,.record-types>div{display:flex;align-items:stretch;gap:4px;padding:4px;background:var(--surface-deep);border:1px solid var(--line);border-radius:11px;max-width:100%}
+.activity-filter button,.record-types span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:7px 12px;border:0;background:transparent;color:var(--muted);font-size:.9rem;line-height:1.25;font-weight:600;border-radius:7px;flex:1}
+.activity-filter button{white-space:nowrap;flex:auto}
+.activity-filter [aria-pressed=true],.record-types input:checked+span{background:var(--accent-active);color:var(--accent-active-text);box-shadow:inset 0 0 0 1px var(--accent2)}
+.record-types{min-width:0;border:none;padding:0;margin:0}
+.record-types legend{font-weight:600;color:var(--muted);margin-bottom:7px}
+.record-types label{flex:1;display:flex;position:relative;cursor:pointer}
+.record-types input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.record-types input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+#fields #setField[hidden]{display:none!important}
+#recordInfo,#setHint{font-size:.875rem;line-height:1.4;margin:0;color:var(--muted);overflow-wrap:anywhere}
+#setHint:not(:empty){margin-top:7px;color:var(--accent)}
+#editForm:has(.record-types) .stack{gap:13px}
+#fields:has(.record-types){grid-template-columns:minmax(0,1fr)}
+.log-main .record-kind{color:var(--accent);font-size:.82rem;font-weight:600}
+.log-main p{white-space:pre-wrap}
+.log-list .service-only .log-actions{justify-content:flex-end}
+.log-list .service-only .log-date .status{color:var(--muted);background:var(--raised)}
+#changes .change-filter{padding-top:0}
+.acoustic-options{margin-top:14px}
+#settings .archive-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1450px),(min-width:721px) and (max-width:1100px){#settings .archive-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){
+ .service-list li{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:12px 0}
+ .service-list time{grid-row:1;grid-column:2;font-size:.81rem}
+ .service-list strong{grid-row:1;grid-column:1}
+ .service-list li>div{grid-column:1/-1}
+ .service-panel select{width:100%;max-width:none;font-size:1rem}
+ #openHistory{align-self:center}
+ .activity-filter{width:100%;gap:2px}
+ .activity-filter button,.record-types span{font-size:.85rem;padding:6px 4px;min-height:44px;white-space:normal}
+ .change-metric .metric-copy{flex:1 1 0%}
+ .metrics .change-metric{flex-wrap:nowrap}
+ aside nav button[data-page="settings"]{margin-left:auto}
+}
+@media(min-width:721px){aside nav button[data-page="settings"] .navicon{display:inline-block}}
+@media(max-width:350px){.activity-filter button,.record-types span{font-size:.79rem;padding:6px 2px}}
+@container(max-width:540px){
+ .log-list .service-only .log-main{grid-row:1/3}
+ .log-list .service-only .log-actions{grid-column:2;grid-row:2}
+ .log-list>li.service-only{row-gap:2px;grid-template-rows:auto 1fr}
+}
+/* One dialog surface shared by the action menu, editor and settings. */
+#changeActions [hidden],#decision[hidden],#decision [hidden],#editForm[hidden]{display:none!important}
+#menuInfo,#decision{overflow-wrap:anywhere}
+#decision{display:flex;flex-direction:column;gap:17px;text-align:left}
+#decision .decision-head{display:flex;align-items:center;gap:12px}
+#decision #decisionTitle{margin:0;font-size:1.13rem;line-height:1.3;letter-spacing:-.02em}
+.decision-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+#decision[data-danger=true] .decision-mark{color:var(--danger);background:rgba(223,82,72,.13)}
+#decisionSubject:not(:empty){border-radius:10px;border:1px solid var(--line);background:var(--surface-deep);padding:11px 13px;font-size:.92rem;line-height:1.42}
+#decisionSubject div:first-child{font-weight:650;color:var(--text)}
+#decisionSubject div+div{margin-top:3px;color:var(--muted)}
+#decisionText{margin:0;white-space:pre-line;font-size:.94rem;line-height:1.46;color:var(--muted)}
+#decisionSubject:not(:empty)+p{margin-top:12px}
+#decisionText:empty,#decisionSubject:empty,#decisionDetails:empty{display:none}
+#decisionGate{font-size:.92rem;color:var(--text)}
+#decisionGate input{display:block;font-size:1rem;letter-spacing:.08em;width:100%;margin-top:8px}
+#decision .decision-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
+#decision .decision-actions button{margin:0;min-height:46px;font-size:.97rem;font-weight:650;padding:9px 8px;line-height:1.22;border-radius:10px;justify-content:center;min-width:0;width:100%;white-space:normal}
+#decision #decisionCancel{background:transparent;color:var(--text);border:1px solid var(--line)}
+#decision #decisionCancel:hover{background:var(--raised);border-color:var(--accent)}
+#decision #decisionApply{background:var(--accent);color:var(--btn-text);border:1px solid transparent}
+#decision #decisionApply:enabled:hover{background:var(--accent-hover)}
+#decision[data-danger=true] #decisionApply{background:#bd4038;color:white}
+#decision[data-danger=true] #decisionApply:enabled:hover{background:#a7362e}
+#decision #decisionApply:disabled{opacity:.42;cursor:not-allowed}
+#decision :focus-visible,#actionList :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#changeActions #deleteChange:hover,[data-action="delete-guitar"]:hover,[data-action="delete-string"]:hover{border-color:var(--danger)}
+[data-action="delete-guitar"],[data-action="delete-string"]{color:var(--danger)}
+@media(prefers-reduced-motion:no-preference){
+ #decision:not([hidden]),#actionList:not([hidden]){animation:decision-in .16s ease-out}
+ @keyframes decision-in{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media(max-width:350px){#decision .decision-actions{grid-template-columns:1fr}}
+.tuning{grid-column:1/-1;min-width:0}.tuning select{width:100%;text-overflow:ellipsis}#customBox{margin-top:12px}#customBox small,.duration{font-size:.84rem;line-height:1.45;color:var(--muted);display:block;margin:6px 0}
+#detailContent[hidden]{display:none!important}
+.reorder{display:flex;gap:6px;margin-block:6px}.reorder button{min-width:44px;min-height:44px}
+.stock{display:inline-block;padding:4px 9px;border-radius:8px;background:var(--accent-soft);color:var(--accent-active-text);font-size:.85rem;font-weight:600}.stock.out{color:var(--danger);background:var(--raised)}
+.more-log{display:flex;margin:14px auto 0}
+.photo[role=button],.status-thumb[role=button]{cursor:zoom-in}
+#viewer{width:min(920px,95vw);padding:16px}#viewer h2{overflow-wrap:anywhere;font-size:1rem}#largePhoto{display:block;width:100%;max-height:73dvh;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){.page.active{animation:sl-fade .13s ease-out}@keyframes sl-fade{from{opacity:.7}to{opacity:1}}}
+.g-tools{min-width:0}
+.fav-field{grid-column:1/-1;min-width:0}
+.fav-field small{display:block;margin-top:5px}
+.fav-line{overflow-wrap:anywhere;margin:12px 0 2px;font-size:.875rem}
+.fav-line span{color:var(--accent)}
+#detailBody select,.compare-picks label,#modForm input{min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}
+.compare-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 10px;text-align:center;align-items:stretch}
+#matrix.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cmp-name,.cmp-cell{padding:7px;overflow-wrap:anywhere;line-height:1.35}
+.cmp-name{background:var(--raised);font-weight:600;border-radius:8px;margin:2px;font-size:13px}
+.cmp-name span{display:block;color:var(--accent);font-size:12px;margin-bottom:4px}
+.cmp-label{grid-column:1/-1;color:var(--muted);text-align:left;border-top:1px solid var(--line);padding:10px 0 0;font-size:13px}
+.cmp-cell i{display:block;background:var(--line);height:5px;border-radius:5px;margin:6px 6% 4px;overflow:hidden}
+.cmp-cell em{display:block;height:100%;background:var(--accent);border-radius:5px}
+.instrument .photo,.status-thumb{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.photo img,.status-thumb img{min-height:0;min-width:0;object-position:center;object-fit:contain;image-orientation:from-image}
+.instrument .photo.portrait{height:clamp(240px,36vh,340px)}
+#viewer{max-height:92vh;max-height:92dvh}
+#largePhoto{max-height:72vh;max-height:72dvh}
+#toTop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:44px;height:44px;z-index:5;font-size:23px;border:1px solid var(--line);border-radius:50%;background:var(--raised);box-shadow:0 4px 16px #0003;color:var(--accent);padding:0}
+#toTop[hidden],.reading #toTop{display:none!important}
+#pageTitle:focus{outline:none}
+@media(max-width:720px),(pointer:coarse){
+ html body main :is(input,textarea,select),html body dialog :is(input,textarea,select),html body .period-control select,html body .sort-control select,html body .kind-box select,html body .cloud-section textarea{font-size:16px}
+}
+@media(max-width:720px){
+ .compare-picks{grid-template-columns:minmax(0,1fr)}
+
+
+ .cmp-name{font-size:12px;padding:7px 4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .page.active{animation:sl-enter .16s ease-out}
+ dialog[open]{animation:sl-fade .15s ease-out}
+ @keyframes sl-enter{from{opacity:.72;translate:0 4px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(min-height:530px){
+ .cmp-name{position:sticky;top:-23px;z-index:1;align-self:start;max-height:23vh;overflow-y:auto;box-shadow:0 2px 0 var(--line);border:1px solid var(--line)}
+}
+.title-line{display:flex;align-items:center;gap:14px;min-width:0}
+.title-line h1{min-width:0}
+header>div:first-child{min-width:0;flex:1}
+.title-add[hidden]{display:none!important}
+.title-line .title-add{flex:none;padding:7px 12px;min-height:36px;font-size:14px;line-height:1.2;gap:6px;border-radius:9px}
+.title-add svg{width:16px;height:16px}
+#strings .toptools,#guitars .toptools{container-type:inline-size}
+.archive-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,22%) auto;flex:1 1 100%;width:100%;gap:10px}
+.archive-tools>.search,.archive-tools .sort-control select,.archive-tools .kind-box select{min-width:0;max-width:100%;width:100%;height:44px;text-overflow:ellipsis}
+.archive-tools .sort-control{min-width:0;flex-wrap:nowrap}
+.archive-tools .sort-control select{width:auto;flex:1}
+@container(max-width:680px){
+ .archive-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px}
+ .archive-tools>.search{grid-column:1/-1}
+ .archive-tools .sort-control span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .archive-tools .sort-control select{width:100%}
+}
+@container(max-width:359px){
+ .archive-tools{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px),(pointer:coarse){
+ .title-line .title-add{min-height:44px;min-width:44px}
+}
+@media(max-width:720px){
+ .title-line{justify-content:space-between;gap:8px}
+ .title-line .title-add{padding:0 10px}
+}
+@media(max-width:410px){
+ .title-line .title-add span{display:none}
+ .title-add svg{width:20px;height:20px}
+}
+.review-tips{margin:8px 0 16px;color:var(--muted);font-size:13px}
+.review-tips summary{cursor:pointer;color:var(--accent);padding-block:6px}
+.review-tips p{margin:6px 0;line-height:1.5}
+#stringCards{grid-template-columns:repeat(auto-fill,minmax(min(max(218px,var(--card-min)),100%),1fr))}
+@media(max-width:720px){
+ #stringCards{grid-template-columns:repeat(auto-fill,minmax(min(max(218px,var(--mobile-card-min)),100%),1fr))}
+}
+.demo-info{padding:9px 12px;font-size:13px}
+.demo-info #demoSwitch{padding:5px 8px;font-size:12px}
+main:has(#strings.active,#guitars.active) .demo-info #demoSwitch{display:none}
+.string-rating{display:grid;gap:6px;min-width:0}
+.string-rating .service-note{margin:0}
+.log-actions{justify-content:flex-end}
+@container(max-width:540px){
+ .log-list>li .log-main{grid-row:1/3}
+ .log-list>li .log-actions{grid-column:2;grid-row:2;justify-content:flex-end}
+ .log-list>li{row-gap:2px;grid-template-rows:auto 1fr}
+}
+/* Corde: riquadro foto identico per tutte, anche per le foto verticali. */
+#stringCards .instrument .photo,#stringCards .instrument .photo.portrait{height:var(--photo-height)}
+/* + Aggiungi: dentro la barra di ricerca. Su schermi stretti diventa un semplice + accanto alla ricerca. */
+#guitars .archive-tools,#strings .archive-tools{grid-template-columns:minmax(0,1fr) minmax(145px,22%) auto auto}
+.add-item{min-height:44px;padding-inline:16px;white-space:nowrap}
+@container(max-width:680px){
+ #guitars .archive-tools,#strings .archive-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+ #guitars .archive-tools>.search,#strings .archive-tools>.search{grid-column:1/3;grid-row:1}
+ #guitars .archive-tools>.add-item,#strings .archive-tools>.add-item{grid-column:3;grid-row:1;width:44px;padding:0;font-size:24px;font-weight:600;line-height:1}
+ .add-item .add-label{display:none}
+ #guitars .archive-tools>.kind-box,#strings .archive-tools>.kind-box{grid-column:1;grid-row:2}
+ #guitars .archive-tools>.sort-control,#strings .archive-tools>.sort-control{grid-column:2/4;grid-row:2}
+}
+/* Cambi corde: su telefono Registra diventa un + accanto alla ricerca, come in Chitarre e Corde. */
+@media(max-width:720px){
+ #changes .toptools{flex-wrap:nowrap}
+ #changes .toptools>.inline{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
+ #changes .toptools .search{flex:1;min-width:0;max-width:none;height:44px}
+ #changes .toptools>.add-item{flex:none;width:44px;padding:0;font-size:24px;font-weight:600;line-height:1}
+ #changes .toptools>.add-item .add-label{display:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside><div class="brand"><div class="mark"><i></i><i></i><i></i><i></i><i></i></div><div>StringLab<small>STRUMENTI · CORDE · MANUTENZIONE</small></div></div>
+<nav aria-label="Navigazione"><button data-page="home" class="active" aria-current="page"><span class="navicon">⌂</span>Panoramica</button><button data-page="changes"><span class="navicon">↻</span>Cambi corde</button><button data-page="guitars"><span class="navicon">♫</span>Chitarre</button><button data-page="strings"><span class="navicon">≋</span>Corde</button><button type="button" data-page="settings" aria-label="Impostazioni"><span class="navicon" aria-hidden="true">⚙&#xFE0E;</span><span class="settings-nav-label">Impostazioni</span></button></nav>
+<div class="asidefoot"><strong id="cloudSide">● Archivio locale</strong><br><span id="cloudSideDetail">I dati restano nel browser.</span><br>Esporta periodicamente un backup.</div></aside>
+<main><header><div><div class="eyebrow">StringLab / Registro strumenti · 2.0.1</div><div class="title-line"><h1 tabindex="-1" id="pageTitle">Panoramica</h1></div><p class="muted" id="pageSubtitle">Tieni sotto controllo le tue chitarre.</p></div><div class="clock" id="clock"></div></header>
+<div id="storageGuard" class="panel" role="alert" hidden>
+ <h2>Archivio in sola lettura</h2><p id="storageText"></p>
+ <div class="inline"><button class="btn" id="storageRaw" hidden>Scarica file originale</button><button class="secondary" id="storageReload" hidden>Ricarica pagina</button><button class="secondary" data-go="settings">Impostazioni</button></div>
+</div>
+<div class="panel" role="status" id="syncAlert" hidden>
+ <h2>Sincronizzazione in pausa</h2>
+ <p>Le copie sono diverse. Prima di scegliere quale usare, scarica sia il JSON locale sia quello cloud, se disponibile.</p>
+ <button class="secondary" data-go="settings">Apri impostazioni</button>
+</div>
+<section id="home" class="page active">
+<div class="grid metrics">
+  <div class="metric"><div class="symbol">♫</div><div><strong id="metricG">0</strong><span>Chitarre registrate</span></div></div>
+  <div class="metric change-metric"><div class="symbol">↻</div><div class="metric-copy"><strong aria-live="polite" id="metricC">0</strong><span>Cambi corde totali</span></div></div>
+  <div class="metric"><div class="symbol">▤</div><div><strong id="metricB" class="smallvalue">Mai eseguito</strong><span>Ultimo backup</span></div><button class="metriclink" data-go="settings" title="Gestisci backup" aria-label="Gestisci backup">›</button></div>
+</div>
+<div class="dashboard-grid">
+  <article class="panel dashboard-panel status-panel"><div class="sectionhead"><h2>Stato delle corde</h2><button class="btn" data-action="new-change">+ Registra</button></div><div id="statusList"></div></article>
+  <article class="panel dashboard-panel"><div class="sectionhead"><h2>Cambi corde per chitarra</h2><div id="periodHomeBox"></div></div><p class="range-label" id="homeRange"></p><div id="homeChart" class="chart"></div></article>
+  <article class="panel dashboard-panel service-panel">
+    <div class="sectionhead"><h2>Ultime 5 manutenzioni</h2><select id="maintenanceHome" aria-label="Filtra le manutenzioni per chitarra"><option value="">Tutte le chitarre</option></select></div>
+    <div id="maintenanceHomeResult" aria-live="polite"></div><button id="openHistory" type="button">Vedi cronologia completa</button>
+  </article>
+</div>
+</section>
+<section id="guitars" class="page"><div class="toptools"><div class="archive-tools"><input type="search" class="search" id="guitarSearch" placeholder="Cerca chitarra…"><div class="kind-box" id="guitarKindBox"></div><label class="sort-control"><span>Ordina per</span><select id="guitarSort"><option value="manual">Manuale ↕</option><option value="name-asc">Nome (A–Z)</option><option value="name-desc">Nome (Z–A)</option><option value="added-desc">Più recenti</option><option value="added-asc">Meno recenti</option></select></label><button class="btn add-item" type="button" data-action="new-guitar" aria-label="Aggiungi chitarra" title="Aggiungi chitarra"><span aria-hidden="true">+</span><span class="add-label">Aggiungi chitarra</span></button></div></div><div class="grid cards" id="guitarCards"></div></section>
+<section id="strings" class="page"><div class="toptools"><div class="archive-tools"><input type="search" class="search" id="stringSearch" placeholder="Cerca marca o scalatura…"><div class="kind-box" id="stringKindBox"></div><label class="sort-control"><span>Ordina per</span><select id="stringSort"><option value="name-asc">Nome (A–Z)</option><option value="name-desc">Nome (Z–A)</option><option value="added-desc">Più recenti</option><option value="added-asc">Meno recenti</option></select></label><button class="btn add-item" type="button" data-action="new-string" aria-label="Aggiungi muta" title="Aggiungi muta"><span aria-hidden="true">+</span><span class="add-label">Aggiungi muta</span></button></div></div><div class="grid cards" id="stringCards"></div>
+</section>
+<section id="changes" class="page"><div class="toptools"><div class="inline"><input type="search" class="search" id="changeSearch" placeholder="Cerca nella cronologia…"><input type="hidden" id="changeFilter" value=""></div><button class="btn add-item" type="button" data-action="new-change" aria-label="Registra un cambio o una manutenzione" title="Registra"><span aria-hidden="true">+</span><span class="add-label">Registra</span></button></div><div class="panel"><div class="sectionhead"><h2>Cronologia</h2><div class="activity-filter" role="group" aria-label="Tipo di registrazione"><button type="button" aria-pressed="true" data-log-filter="all">Tutto</button><button type="button" aria-pressed="false" data-log-filter="strings">Cambi corde</button><button type="button" aria-pressed="false" data-log-filter="service">Manutenzioni</button></div></div><div class="field picker-field change-filter"><span class="picker-title">Filtra per chitarra</span><div class="guitar-tiles" id="changeFilterTiles" role="group" aria-label="Filtra per chitarra"></div></div><div id="changeTable"></div></div><div class="panel" style="margin-top:20px"><div class="sectionhead"><h2>Mute utilizzate per chitarra</h2><div class="chart-tools"><div id="periodChangesBox"></div><button class="secondary" id="exportPDF">Scarica grafico PDF</button></div></div><p class="range-label" id="stringsRange"></p><div id="categoryChart" class="categorychart"></div></div></section>
+<section id="settings" class="page">
+<div class="settings-grid">
+  <article class="panel settings-panel cloud-panel">
+    <div class="sectionhead"><div><h2>Sincronizzazione Firebase</h2><p class="muted">Collega Mac, iPhone e iPad al tuo archivio privato.</p></div><span class="setting-icon" aria-hidden="true">☁</span></div>
+    <div id="cloudStatus" class="cloud-status" role="status" aria-live="polite">Non configurato · archivio locale</div>
+    <div class="cloud-section" id="cloudConfigBox">
+      <label class="field">Configurazione Web Firebase<textarea id="cloudConfigInput" spellcheck="false" placeholder="Incolla qui il codice firebaseConfig della console Firebase"></textarea></label>
+      <p class="notice">Incolla solo la configurazione dell’app Web (incluse databaseURL e apiKey). Non inserire password o credenziali di amministrazione.</p>
+      <div class="inline"><button class="btn" type="button" id="cloudSaveConfig">Salva configurazione</button></div>
+    </div>
+    <div class="cloud-section" id="cloudLoginBox" hidden>
+      <form class="cloud-login" id="cloudLoginForm">
+        <label class="field">Email<input id="cloudEmail" type="email" autocomplete="username" required></label>
+        <label class="field">Password<input id="cloudPassword" type="password" autocomplete="current-password" required></label>
+        <div class="inline"><button type="submit" class="btn">Accedi</button></div>
+      </form>
+      <p class="notice">Utilizza l’account creato nella console Firebase. La password non viene salvata nell’archivio StringLab.</p>
+    </div>
+    <div class="cloud-section" id="cloudAccountBox" hidden>
+      <div class="backup-meta"><span class="muted">Account</span><strong id="cloudIdentity">—</strong></div>
+      <div class="backup-meta"><span class="muted">Ultima sincronizzazione</span><strong id="cloudLastSync">Mai</strong></div>
+      <div class="inline"><button class="btn" id="cloudSyncNow" type="button">Sincronizza ora</button><button class="secondary" id="cloudSignOut" type="button">Esci</button></div>
+    </div>
+    <div class="cloud-section cloud-choice" id="cloudChoice" hidden>
+      <strong>Scegli l’archivio da sincronizzare</strong><p id="cloudChoiceHint" class="notice"></p>
+      <div class="inline"><button id="cloudUseLocal" type="button" class="btn">Carica archivio locale</button><button id="cloudUseRemote" type="button" class="secondary">Usa archivio cloud</button><button id="cloudDownload" type="button" class="secondary" hidden>Scarica JSON cloud</button></div>
+    </div>
+    <div class="inline" style="margin-top:12px"><button class="iconbtn" id="cloudEditConfig" type="button" hidden>Modifica configurazione</button><button class="iconbtn" id="cloudRetry" type="button">Riprova connessione</button></div>
+    <p class="notice" style="margin-top:12px">Chitarre, fotografie, mute, cambi, manutenzioni e preferenze si sincronizzano automaticamente. I backup JSON restano locali. Prima di chiudere verifica lo stato «Sincronizzato». Uscendo dall’account, la copia locale resta visibile in questo browser.</p>
+  </article>
+  <article class="panel settings-panel"><div class="sectionhead"><div><h2>Promemoria cambio corde</h2><p class="muted">Personalizza gli intervalli di controllo in giorni.</p></div><span class="setting-icon" aria-hidden="true">◷</span></div>
+    <div class="parameter-grid"><label class="field">Soglia di attenzione (giorni)<input type="number" step="1" min="1" id="warnDays" value="180"></label><label class="field">Soglia di sostituzione (giorni)<input type="number" step="1" min="2" id="lateDays" value="365"></label></div>
+    <div class="legend">
+      <div><span class="status green">In regola</span><span id="legendGreen" class="muted">0–180 giorni</span></div>
+      <div><span class="status yellow">Attenzione</span><span id="legendYellow" class="muted">181–365 giorni</span></div>
+      <div><span class="status red">Da controllare</span><span id="legendRed" class="muted">Oltre 365 giorni</span></div>
+    </div><p class="notice">Le soglie indicano il tempo trascorso, non l'usura reale delle corde.</p>
+  </article>
+  <article class="panel settings-panel"><div class="sectionhead"><div><h2>Panoramica</h2><p class="muted">Definisci le informazioni visibili nella dashboard.</p></div><span class="setting-icon" aria-hidden="true">▦</span></div>
+    <label class="toggle-control"><span><strong>Data e orologio</strong><small>Mostra data e ora nell'intestazione.</small></span><input id="showClock" type="checkbox" checked></label>
+      </article>
+  <article class="panel settings-panel cloud-panel"><div class="sectionhead"><div><h2>Personalizzazione grafica</h2><p class="muted">Il tema scuro arancione è quello originale.</p></div><span class="setting-icon" aria-hidden="true">◐</span></div><div class="appearance-preview"><label class="field">Tema<select id="appearanceTheme"><option value="dark">Scuro (originale)</option><option value="light">Chiaro</option></select></label><label class="field">Colore principale<select id="appearanceAccent"><option value="amber">Arancione</option><option value="blue">Blu</option><option value="teal">Verde acqua</option><option value="purple">Viola</option></select></label><label class="field">Dimensioni schede<select id="appearanceSize"><option value="normal">Normali</option><option value="compact">Compatte</option><option value="large">Grandi</option></select></label></div><div class="inline"><button type="button" class="secondary" id="appearanceReset">Ripristina grafica originale</button></div></article>
+  <div class="settings-toolbar"><p class="notice">Salva le modifiche ai promemoria e alla panoramica.</p><div class="settings-buttons"><button class="secondary" id="resetSettings">Ripristina predefiniti</button><button class="btn" id="saveThreshold">Salva impostazioni</button></div></div>
+  <article class="panel settings-panel"><div class="sectionhead"><div><h2>Backup e ripristino</h2><p class="muted">Conserva una copia portatile dell'intero archivio.</p></div><span class="setting-icon" aria-hidden="true">▤</span></div>
+    <div class="backup-meta"><span class="muted">Ultimo backup</span><strong id="settingsBackup">Mai eseguito</strong></div>
+    <div class="backupactions"><button class="btn" id="exportBackup">↓ Esporta JSON</button><button class="secondary" id="importBackup">↑ Importa JSON</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
+    <p class="notice">L’importazione sostituisce l’archivio corrente. Esporta prima un backup. Il JSON contiene i dati in chiaro e va custodito in un posto sicuro.</p>
+  </article>
+  
+  <article class="panel settings-panel"><div class="sectionhead"><div><h2>Archivio e dati</h2><p class="muted">Una copia dei dati è conservata nel browser utilizzato.</p></div><span class="setting-icon" aria-hidden="true">▣</span></div>
+    <div class="archive-summary"><div><strong id="settingsGuitars">0</strong><small>Chitarre</small></div><div><strong id="settingsStrings">0</strong><small>Mute</small></div><div><strong id="settingsChanges">0</strong><small>Cambi</small></div><div><strong id="settingsServices">0</strong><small>Manutenzioni</small></div></div>
+    <small id="archiveSize" class="muted"></small><div class="danger-zone"><div><h3>Elimina archivio</h3><p class="notice">Svuota l’archivio corrente e le preferenze. I backup giornalieri già creati restano nella cronologia cloud.</p></div><button class="danger" id="clearData">Elimina tutti i dati</button></div>
+  </article>
+  <article class="panel settings-panel history-panel"><div class="sectionhead"><div><h2>Cronologia backup cloud</h2><p class="muted">Fino a sette copie, al massimo una al giorno, solo se l’archivio è cambiato.</p></div><span class="setting-icon" aria-hidden="true">↶</span></div><div id="historyStatus" class="cloud-status" role="status">Accedi per attivare i backup giornalieri.</div><div id="historyList" class="history-list"></div><div class="inline"><button class="secondary" id="historyRefresh" type="button">Aggiorna cronologia</button></div><p class="notice">Il ripristino sostituisce l’intero archivio sui dispositivi collegati. Scarica prima una copia JSON di quello corrente.</p></article>
+</div>
+</section>
+</main></div>
+<dialog id="viewer" aria-labelledby="largeName"><div class="formhead"><h2 id="largeName"></h2><button class="iconbtn" id="closeViewer" type="button" aria-label="Chiudi foto">✕</button></div><img id="largePhoto" alt=""></dialog>
+<dialog id="changeActions" aria-labelledby="menuTitle" aria-describedby="menuInfo"><div id="actionList"><h2 id="menuTitle"></h2><p id="menuInfo"></p><button id="modifyChange" type="button">Modifica cambio</button><button id="deleteChange" type="button">Elimina cambio</button><button id="dismissChange" type="button" autofocus>Annulla</button></div><section id="decision" hidden>
+  <div class="decision-head">
+    <span class="decision-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path id="decisionGlyph"/></svg></span>
+    <h2 id="decisionTitle"></h2>
+  </div>
+  <div id="decisionDetails"><div id="decisionSubject"></div><p id="decisionText"></p></div>
+  <label id="decisionGate" hidden>Digita <strong>ELIMINA</strong> per confermare
+    <input id="decisionWord" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" autocorrect="off" maxlength="24">
+  </label>
+  <div class="decision-actions">
+    <button type="button" class="secondary" id="decisionCancel">Annulla</button>
+    <button type="button" class="btn" id="decisionApply"></button>
+  </div>
+</section>
+</dialog>
+<dialog id="editor"><form id="editForm"><div class="formhead"><h2 id="editorTitle"></h2><button type="button" class="iconbtn" data-close>✕</button></div><div id="fields" class="stack"></div><div class="editor-notice" id="editorNotice" role="status" hidden></div><div class="formactions"><button type="button" class="secondary" data-close>Annulla</button><button class="btn" type="submit" id="saveEditor">Salva</button></div></form></dialog><dialog id="detailsDialog" class="detail-dialog"><div id="detailContent"><div class="formhead"><h2 id="detailTitle"></h2><button class="iconbtn" data-close-detail type="button" aria-label="Chiudi">✕</button></div><div id="detailNotice" class="editor-notice" role="status" hidden></div><div id="detailBody"></div></div></dialog><button id="toTop" type="button" aria-label="Torna in cima" title="Torna in cima" hidden>↑</button><div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const presets=['Standard E · E A D G B E','Standard Eb · Eb Ab Db Gb Bb Eb','Standard D · D G C F A D','Drop D · D A D G B E','Drop C# · C# G# C# F# A# D#','Drop C · C G C F A D','Open G · D G D G B D','Open D · D A D F# A D','DADGAD · D A D G A D'];
+function userTunings(values){
+ const all=new Map();
+ for(const x of values)if(typeof x==='string'){
+  const value=x.trim().slice(0,200),key=value.toLowerCase();
+  if(value&&!presets.some(p=>p.toLowerCase()===key)&&!all.has(key))all.set(key,value)
+ }
+ return [...all.values()]
+}
+function tuningField(t=''){
+ const own=userTunings([t,...(state.tunings||[]),...state.chitarre.map(g=>g.tecnica?.tuning)]);
+ const list=arr=>arr.map(x=>'<option value="'+esc(x)+'" '+(t.toLowerCase()===x.toLowerCase()?'selected':'')+'>'+esc(x)+'</option>').join('');
+ return '<div class="tuning">'+field('Accordatura abituale','<select id="tuningChoice"><option value="">Non indicata</option>'+list(presets)+(own.length?'<optgroup label="Le mie accordature">'+list(own)+'</optgroup>':'')+'<option value="">Personalizzata…</option></select>')+
+ '<div id="customBox" hidden>'+field('Accordatura personalizzata',input('customTuning','','text','maxlength="200" pattern=".*\\S.*" placeholder="Es. Drop A · A E A D F# B"'))+'<small>Al salvataggio sarà disponibile per tutte le chitarre.</small></div></div>'
+}
+function setupTuning(){
+ const menu=$('tuningChoice'),custom=$('techForm').elements.customTuning;
+ const sync=()=>{const manual=menu.selectedIndex===menu.options.length-1;$('customBox').hidden=!manual;custom.disabled=!manual;custom.required=manual;if(manual)custom.focus()};
+ menu.onchange=sync;sync()
+}
+function saveTuning(s,tech){
+ const custom=$('techForm').elements.customTuning;
+ const value=custom.disabled?$('tuningChoice').value:custom.value.trim();
+ const own=userTunings([...(s.tunings||[]),value]);
+ if(own.length)s.tunings=own;
+ tech.tuning=[...presets,...own].find(x=>x.toLowerCase()===value.toLowerCase())||value
+}
+const tracked=s=>Number.isSafeInteger(s?.stock)&&s.stock>=0;
+const stockNote=s=>!tracked(s)?'':s.stock===0?'Scorta esaurita':s.stock===1?'1 muta disponibile':s.stock+' mute disponibili';
+function returnSet(s,c){
+ if(!c?.taken)return;
+ const st=s.corde.find(x=>x.id===c.stringId);
+ if(tracked(st))st.stock++
+}
+function applyStock(s,old,record){
+ if(old&&isChange(old)&&isChange(record)&&old.stringId===record.stringId){
+  if(old.taken)record.taken=true;
+  return
+ }
+ returnSet(s,old);
+ const st=s.corde.find(x=>x.id===record.stringId);
+ if(isChange(record)&&tracked(st)&&st.stock>0){st.stock--;record.taken=true}
+}
+let statsFor,stats;
+function durationRow(kind,id){
+ if(statsFor!==state){
+  statsFor=state;stats={guitar:new Map(),string:new Map()};
+  const next=new Map(),end=today();
+  for(const c of sorted()){
+   if(!isChange(c)||c.data>end)continue;
+   const key=c.guitarId||'legacy:'+c.modello;
+   const days=(Date.parse(next.get(key))-Date.parse(c.data))/86400000;
+   next.set(key,c.data);
+   if(!(days>0))continue;
+   for(const [map,k] of [[stats.guitar,c.guitarId],[stats.string,c.stringId]]){
+    const row=map.get(k)||[0,0];row[0]+=days;row[1]++;map.set(k,row)
+   }
+  }
+ }
+ return stats[kind].get(id)
+}
+function duration(kind,id){
+ const row=durationRow(kind,id);if(!row)return '';
+ const avg=Number((row[0]/row[1]).toFixed(1));
+ return '<small class="duration" title="Intervalli conclusi tra due cambi della stessa chitarra">Durata media · '+avg.toLocaleString('it-IT')+(avg===1?' giorno':' giorni')+' ('+row[1]+(row[1]===1?' intervallo':' intervalli')+')</small>'
+}
+function orderControls(g){
+ if(state.settings.guitarSort!=='manual')return '';
+ const i=state.chitarre.indexOf(g);
+ return '<div class="reorder">'+[-1,1].map(step=>'<button type="button" class="secondary" data-move="'+step+'" data-id="'+esc(g.id)+'" aria-label="Sposta '+esc(g.modello)+(step<0?' su':' giù')+'" '+(state.chitarre[i+step]&&!blocked&&!damaged?'':'disabled')+'>'+(step<0?'↑':'↓')+'</button>').join('')+'</div>'
+}
+function reorder(b){
+ const i=state.chitarre.findIndex(g=>g.id===b.dataset.id),j=i+Number(b.dataset.move);
+ if(i>=0&&state.chitarre[j]&&!blocked&&!damaged)commit(s=>s.chitarre.splice(j,0,s.chitarre.splice(i,1)[0]))
+}
+const logPages=new Map();
+function renderLog(target,rows,none){
+ const box=$(target);logPages.get(target)?.disconnect();logPages.delete(target);
+ box.innerHTML=rows.length?table(rows.slice(0,20)):empty(none);
+ if(rows.length<=20)return;
+ let offset=20,watch;
+ const more=document.createElement('button');more.type='button';more.className='secondary more-log';
+ function update(){more.textContent='Mostra altre registrazioni · '+offset+' di '+rows.length}
+ function add(){
+  if(!more.isConnected)return;
+  const tmp=document.createElement('div');tmp.innerHTML=table(rows.slice(offset,offset+20));
+  box.querySelector('ul').append(...tmp.firstElementChild.children);offset+=20;updateReadOnly();
+  if(offset>=rows.length){watch?.disconnect();more.remove()}else{update();watch?.unobserve(more);watch?.observe(more)}
+ }
+ more.onclick=add;update();box.append(more);
+ if(typeof IntersectionObserver==='function'){
+  watch=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))add()},{rootMargin:'150px'});
+  logPages.set(target,watch);watch.observe(more)
+ }
+}
+function thumbnail(image,entry,id){
+ if(!entry.src.startsWith('data:image/')||entry.src.startsWith('data:image/gif'))return;
+ const size=id==='statusList'?112:520;
+ image.onload=()=>{
+  image.onload=null;
+  const shrink=()=>{
+   if(!image.isConnected||entry.image!==image)return;
+   const scale=size/Math.max(image.naturalWidth,image.naturalHeight);
+   if(!(scale<1))return;
+   try{
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    const small=canvas.toDataURL('image/webp',.84);
+    if(small.length>30&&small.length<entry.src.length)image.src=small
+   }catch{}
+  };
+  if(window.requestIdleCallback)window.requestIdleCallback(shrink,{timeout:1300});else setTimeout(shrink,0)
+ }
+}
+function photoControl(slot,row){
+ slot.removeAttribute('aria-hidden');slot.setAttribute('role','button');slot.tabIndex=0;
+ slot.setAttribute('aria-label','Ingrandisci foto di '+(row.modello||row.marca));
+ slot.onclick=()=>{
+  const src=safePhoto(row.foto);if(!src)return;
+  $('largeName').textContent=row.modello||row.marca;$('largePhoto').src=src;$('largePhoto').alt=$('largeName').textContent;
+  $('viewer').showModal()
+ };
+ slot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();slot.click()}}
+}
+$('closeViewer').onclick=()=>$('viewer').close();
+$('viewer').addEventListener('close',()=>$('largePhoto').removeAttribute('src'));
+function formSnapshot(d){
+ const form=d.querySelector('form');if(!form)return '';
+ return JSON.stringify([...form.elements].map(x=>[x.value,x.checked,x.disabled,x.selectedIndex]).concat(d.id==='editor'?[photoRemoved,newPhoto!==null,photoPending]:[]))
+}
+const starts=new WeakMap();
+function markForm(d){starts.set(d,formSnapshot(d))}
+async function leaveForm(d,back){
+ if(deciding)return;
+ if(starts.has(d)&&starts.get(d)!==formSnapshot(d)&&!await ask({editor:d.id==='editor',detail:d.id==='detailsDialog',title:'Scartare le modifiche?',message:'Le modifiche non salvate andranno perse.',action:'Scarta',danger:true,icon:'trash'}))return;
+ if(back)back();else d.close()
+}
+for(const id of ['editor','detailsDialog']){
+ const d=$(id);
+ d.addEventListener('cancel',e=>{if(deciding)return;e.preventDefault();leaveForm(d)});
+ d.addEventListener('close',()=>{if(!d.open)starts.delete(d)})
+}
+window.addEventListener('beforeunload',e=>{
+ if(['editor','detailsDialog'].some(id=>{const d=$(id);return d.open&&starts.has(d)&&starts.get(d)!==formSnapshot(d)})){e.preventDefault();e.returnValue=''}
+});
+
+const types={guitar:{electric:'Elettrica',acoustic:'Acustica',classical:'Classica'},string:{electric:'Elettrica',acoustic:'Acustica',nylon:'Nylon'}};
+const acousticFields=[['shape','Forma della cassa','Dreadnought, Grand Auditorium…'],['back','Fondo','Palissandro, mogano…'],['sides','Fasce','Legno e costruzione'],['bracing','Incatenatura','X-bracing, V-Class…'],['cutaway','Cutaway','Assente, veneziano, fiorentino…'],['saddle','Selletta','Osso, Tusq…'],['electronics','Preamplificazione','Pickup o sistema di amplificazione']];
+const electricFields=[['body','Materiale corpo']];
+function categoryData(type,value){
+ return typeof value==='string'&&Object.hasOwn(types[type],value)?{categoria:value}:{}
+}
+function kindSelect(kind,selected='',filter=false){
+ const name=kind==='guitar'?'Tipo di chitarra':'Categoria corde';
+ return '<select aria-label="'+(filter?'Filtra per ':'')+name.toLowerCase()+'" '+(filter?'id="'+kind+'KindFilter"':'name="categoria"')+'><option value="">'+(filter?(kind==='guitar'?'Tutte le chitarre':'Tutte le mute'):'Da classificare')+'</option>'+Object.entries(types[kind]).map(([k,v])=>'<option value="'+k+'" '+(selected===k?'selected':'')+'>'+v+'</option>').join('')+(filter?'<option value="none">Da classificare</option>':'')+'</select>'
+}
+function badge(kind,o){return '<span class="kind-badge">'+(types[kind][o.categoria]||'Da classificare')+'</span>'}
+function belongs(kind,o){const f=$(kind+'KindFilter').value;return !f||(o.categoria||'none')===f}
+function filterSetup(){
+ for(const kind of ['guitar','string']){
+  $(kind+'KindBox').innerHTML=kindSelect(kind,'',true);
+  $(kind+'KindFilter').addEventListener('change',kind==='guitar'?renderGuitars:renderStrings)
+ }
+}
+function techInputs(fields,t){
+ return fields.map(([key,label,example])=>key==='top'?topField(t.top):field(label,input('tech_'+key,t[key]||'','text','maxlength="200"'+(example?' placeholder="'+esc(example)+'"':'')))).join('')
+}
+const recordLabels={change:'Cambio corde',maintenance:'Solo manutenzione',both:'Entrambi'};
+const isChange=c=>c.tipo!=='maintenance',isService=c=>c.tipo==='maintenance'||c.tipo==='both'||(!c.tipo&&!!c.intervento?.trim());
+const recordKind=c=>!isChange(c)?'maintenance':isService(c)?'both':'change';
+const recordName=c=>!isChange(c)?'Manutenzione':isService(c)?'Cambio e manutenzione':'Cambio corde';
+const changesOnly=()=>state.cambi.filter(isChange);
+let logFilter='all';
+function latestServices(id){
+ return sorted().filter(c=>isService(c)&&c.data<=today()&&(!id||c.guitarId===id)).slice(0,5)
+}
+function refreshHome(){
+ const select=$('maintenanceHome'),previous=select.value,gs=orderedGuitars();
+ select.innerHTML='<option value="">Tutte le chitarre</option>'+gs.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.modello)+'</option>').join('');
+ select.value=gs.some(g=>g.id===previous)?previous:'';
+ renderServiceList()
+}
+function renderServiceList(){
+ const rows=latestServices($('maintenanceHome').value);
+ $('maintenanceHomeResult').innerHTML=rows.length?'<ul class="service-list">'+rows.map(c=>'<li><time datetime="'+esc(c.data)+'">'+fmt(c.data)+'</time><strong>'+esc(gname(c))+'</strong><div><span class="service-note">'+esc(c.intervento)+'</span>'+(isChange(c)?'<span class="also-changed">Cambio corde incluso</span>':'')+'</div></li>').join('')+'</ul>':empty('Nessuna manutenzione registrata per questa selezione.')
+}
+function chooseFilter(key){
+ logFilter=key;
+ document.querySelectorAll('[data-log-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.logFilter===key)));
+ renderChanges()
+}
+function openHistory(){
+ $('changeSearch').value='';updatePicker('changeFilter',$('maintenanceHome').value);chooseFilter('all');go('changes')
+}
+const stringType=g=>({electric:'electric',acoustic:'acoustic',classical:'nylon'})[g?.categoria]||'';
+function fits(g,s){return !!stringType(g)&&s?.categoria===stringType(g)}
+function guitarLog(g){
+ const info={};
+ if(typeof g?.preferita==='string'&&g.preferita)info.preferita=g.preferita;
+ return info
+}
+// 1.10.0: le vecchie "Modifiche tecniche" diventano manutenzioni in Cambi corde.
+function legacyMods(g){
+ if(!Array.isArray(g?.modifiche))return [];
+ return g.modifiche.filter(x=>x&&goodDate(x.data)&&(String(x.parte||'').trim()||String(x.dopo||'').trim())).map(x=>{
+  const parte=String(x.parte||'').trim(),prima=String(x.prima||'').trim(),dopo=String(x.dopo||'').trim(),note=String(x.note||'').trim();
+  const change=(prima?prima+' → ':'')+dopo;
+  return {id:typeof x.id==='string'?x.id:'',data:x.data,intervento:(parte&&change?parte+': '+change:parte||change)+(note?'\n'+note:'')}
+ })
+}
+function cleanFavorites(a){
+ const sets=new Map(a.corde.map(s=>[s.id,s]));
+ for(const g of a.chitarre){const extra=guitarLog(g);delete g.preferita;delete g.modifiche;if(extra.preferita&&!fits(g,sets.get(extra.preferita)))delete extra.preferita;Object.assign(g,extra)}
+ return a
+}
+function favorite(g){return g?.preferita&&state.corde.find(s=>s.id===g.preferita&&fits(g,s))}
+function favoriteField(g){
+ const options=orderedStrings().filter(s=>fits(g,s));
+ return '<div class="fav-field">'+field('Muta preferita','<select name="favorite" '+(options.length?'':'disabled')+'><option value="">'+(options.length?'Nessuna · suggerisci l’ultima usata':'Nessuna muta compatibile')+'</option>'+options.map(s=>'<option value="'+esc(s.id)+'" '+(s.id===g.preferita?'selected':'')+'>'+esc(s.marca)+'</option>').join('')+'</select>')+'<small class="muted">Suggerita quando registri un nuovo cambio.</small></div>'
+}
+function guitarTools(g){
+ const f=favorite(g);
+ return '<div class="g-tools">'+(f?'<div class="fav-line"><span aria-hidden="true">★</span> Preferita · '+esc(f.marca)+'</div>':'')+'</div>'
+}
+function openComparison(id){
+ if(state.corde.length<2){renderDetail('Confronta mute',empty('Registra almeno due mute in Corde per confrontarle.'));return}
+ const allSets=orderedStrings(),sets=allSets.filter(s=>belongs('string',s));
+ const pool=sets.length>=2?sets:allSets;
+ const choices=[...pool.filter(s=>s.id===id),...pool.filter(s=>s.id!==id)];
+ const options=choices.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.marca)+'</option>').join('');
+ const pickers=[1,2,3].map(n=>field('Muta '+n+(n===3?' · facoltativa':''),'<select data-compare="'+n+'">'+(n===3?'<option value="">Nessuna</option>':'')+options+'</select>')).join('');
+ renderDetail('Confronta mute','<div class="compare-picks">'+pickers+'</div><div id="matrix" aria-live="polite"></div><p class="notice">Voti su 5 dalla valutazione di ciascuna muta. Un trattino indica un criterio senza voto. La durata effettiva usa gli intervalli conclusi tra due cambi sulla stessa chitarra.</p>');
+ const menus=[...$('detailBody').querySelectorAll('[data-compare]')];menus[1].selectedIndex=1;
+ const paint=()=>{
+  const ids=menus.map(m=>m.value).filter(Boolean);
+  for(const m of menus)for(const opt of m.options)opt.disabled=!!opt.value&&opt.value!==m.value&&ids.includes(opt.value);
+  const items=ids.map(id=>choices.find(s=>s.id===id));
+  const line=(label,values,bar=false)=>'<div class="cmp-label">'+label+'</div>'+values.map(v=>'<div class="cmp-cell">'+(bar&&v!=null?'<b>'+reviewFormat(v)+'</b><i><em style="width:'+Math.round(v*20)+'%"></em></i>':esc(v??'—'))+'</div>').join('');
+  $('matrix').className=items.length===3?'three':'two';
+  $('matrix').innerHTML=items.map((s,i)=>'<div class="cmp-name"><span>'+(i+1)+'</span>'+esc(s.marca)+'</div>').join('')+
+   line('Cambi registrati',items.map(s=>changesOnly().filter(c=>c.stringId===s.id).length))+
+   line('Voto medio',items.map(s=>ratingAverage(s)),true)+
+   RATING_FIELDS.map(([key,label])=>line(key==='duration'?'Durata · voto':label,items.map(s=>Number.isFinite(s.valutazione?.[key])?s.valutazione[key]:null),true)).join('')+
+   line('Durata effettiva media',items.map(s=>{const row=durationRow('string',s.id);if(!row)return null;const n=Number((row[0]/row[1]).toFixed(1));return n.toLocaleString('it-IT')+(n===1?' giorno':' giorni')}))+
+   line('Intervalli conclusi',items.map(s=>durationRow('string',s.id)?.[1]||0))
+ };
+ menus.forEach(m=>m.onchange=paint);paint()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.action==='compare-string')openComparison(b.dataset.id)
+});
+function initTop(){
+ const b=$('toTop');if(!b)return;
+ let pending=false;
+ const update=()=>{pending=false;b.hidden=window.scrollY<Math.max(500,window.innerHeight*.8)||!window.scrollY};
+ window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});
+ b.onclick=()=>{window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('pageTitle').focus({preventScroll:true})};
+ update()
+}
+initTop();
+
+function previousSet(g,date){
+ if(!g||!goodDate(date))return null;
+ const last=sorted().find(c=>isChange(c)&&c.guitarId===g.id&&c.data<=date&&c.data<=today()&&fits(g,string(c)));
+ return last?string(last):null
+}
+function serviceForm(item){
+ const kind=item?recordKind(item):!state.corde.length||page==='changes'&&logFilter==='service'?'maintenance':'change';
+ const preset=item?item.guitarId:(page==='home'?$('maintenanceHome').value:$('changeFilter').value)||(state.chitarre.length===1?state.chitarre[0].id:'');
+ const mode='<fieldset class="record-types"><legend>Tipo di registrazione</legend><div>'+Object.entries(recordLabels).map(([v,label])=>'<label><input type="radio" name="tipo" value="'+v+'" '+(v===kind?'checked':'')+'><span>'+label+'</span></label>').join('')+'</div></fieldset>';
+ return mode+guitarRadio(orderedGuitars(),preset,item)+field('Data',input('data',item?.data||today(),'date','required'))+
+ '<div id="setField">'+field('Muta di corde','<select name="stringId" aria-describedby="setHint"></select>')+'<p id="setHint" class="notice" role="status"></p></div>'+
+ field('<span id="noteLabel">Note</span>','<textarea name="intervento">'+esc(item?.intervento)+'</textarea>')+
+ '<p class="notice" id="recordInfo"></p>'
+}
+function wireService(item){
+ const form=$('editForm'),els=form.elements,menu=els.stringId;
+ let manual='';
+ function sync(){
+  const kind=els.tipo.value,solo=kind==='maintenance',service=kind!=='change';
+  $('setField').hidden=solo;els.intervento.required=service;
+  $('noteLabel').textContent=service?'Intervento effettuato (obbligatorio)':'Note (facoltative)';
+  els.intervento.placeholder=service?'Es. pulizia della tastiera, regolazione del ponte…':'Es. sensazioni dopo il cambio…';
+  $('recordInfo').textContent=solo?'Una manutenzione da sola non conta come cambio corde.':service?'Un’unica registrazione nello storico, visibile in entrambi i filtri.':'Il cambio aggiorna lo stato delle corde e i grafici.';
+  const id=els.guitarId.value,g=state.chitarre.find(x=>x.id===id),sets=orderedStrings().filter(s=>fits(g,s));
+  const keep=item&&isChange(item)&&(id==='__archived'||id===item.guitarId);
+  const legacy=keep&&!fits(g,string(item));
+  const preferred=!item&&favorite(g);
+  const last=keep?null:preferred||previousSet(g,els.data.value);
+  const picked=manual||(keep?(legacy?'__archived':item.stringId):last?.id)||'';
+  const emptyLabel=!id?'Seleziona prima una chitarra':!sets.length&&!legacy?'Nessuna muta compatibile':'Seleziona una muta';
+  menu.innerHTML='<option value="">'+emptyLabel+'</option>'+(legacy?'<option value="__archived">Mantieni la muta originale</option>':'')+sets.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.marca)+(s.id===g?.preferita?' · ★ Preferita':'')+(tracked(s)?' · '+stockNote(s):'')+'</option>').join('');
+  menu.value=picked;
+  const unavailable=!sets.length&&!legacy;
+  menu.disabled=solo||unavailable;menu.required=!solo&&!unavailable;
+  $('saveEditor').disabled=!solo&&unavailable;
+  $('setHint').textContent=!id?'':picked==='__archived'?'Dato storico conservato · '+sname(item):!stringType(g)?'Assegna il tipo di chitarra in Chitarre per vedere le mute compatibili.':!sets.length?'Aggiungi o classifica una muta in Corde. Categoria richiesta per questo strumento · '+types.string[stringType(g)]:preferred&&!manual?'Muta preferita di questa chitarra. Puoi cambiarla.':last&&!manual?'Ultima muta compatibile usata su questa chitarra. Puoi cambiarla.':''
+ }
+ menu.onchange=()=>{manual=menu.value;sync()};
+ els.data.onchange=sync;
+ form.querySelectorAll('[name="guitarId"]').forEach(r=>r.onchange=()=>{manual='';sync()});
+ form.querySelectorAll('[name="tipo"]').forEach(r=>r.onchange=sync);
+ sync()
+}
+async function saveService(id,get){
+ const old=state.cambi.find(x=>x.id===id),kind=get('tipo'),solo=kind==='maintenance',note=get('intervento');
+ const g=state.chitarre.find(x=>x.id===get('guitarId')),st=state.corde.find(x=>x.id===get('stringId'));
+ const archived=old&&!guitar(old)&&get('guitarId')==='__archived';
+ if(!Object.hasOwn(recordLabels,kind)||(!g&&!archived)||!goodDate(get('data'))){notify('Controlla chitarra, tipo e data.');return false}
+ const keep=old&&isChange(old)&&(archived||g?.id===old.guitarId)&&get('stringId')==='__archived';
+ if(!solo&&!keep&&!fits(g,st)){notify('Seleziona una muta compatibile con la chitarra.');return false}
+ if(kind!=='change'&&!note){notify('Descrivi la manutenzione effettuata.');return false}
+ if(!solo&&!keep&&tracked(st)&&st.stock===0&&!(old&&isChange(old)&&st.id===old.stringId)&&!await ask({editor:true,title:'Scorta esaurita',subject:[st.marca],message:'Puoi registrare il cambio comunque. La quantità resterà a zero.',action:'Registra'}))return false;
+ const record={id:id||uid(),guitarId:g?.id||old?.guitarId||'',stringId:solo?'':st?.id||old?.stringId||'',modello:g?.modello||old.modello,marca:solo?'':st?.marca||old?.marca||'',intervento:note,data:get('data'),fotoChitarra:g?g.foto:(old?.fotoChitarra||''),fotoCorda:solo?'':st?st.foto:(old?.fotoCorda||''),tipo:kind};
+ const saved=commit(s=>{applyStock(s,old,record);let i=s.cambi.findIndex(x=>x.id===id);if(i<0)s.cambi.push(record);else s.cambi[i]=record})
+ if(saved&&page==='changes'){
+  if((logFilter==='strings'&&solo)||(logFilter==='service'&&!isService(record)))chooseFilter('all');
+  if($('changeFilter').value&&$('changeFilter').value!==record.guitarId)updatePicker('changeFilter','');
+  if($('changeSearch').value&&!matchingChanges().some(c=>c.id===record.id)){$('changeSearch').value='';renderChanges()}
+ }
+ return saved
+}
+
+function changeMenu(id){
+ const c=state.cambi.find(x=>x.id===id);if(!c||blocked||damaged)return;
+ const d=$('changeActions');
+ $('menuTitle').textContent=recordName(c)+' del '+fmt(c.data);
+ $('modifyChange').textContent='Modifica';
+ $('deleteChange').textContent='Elimina';
+ $('menuInfo').textContent=gname(c)+' · '+(isChange(c)?sname(c):c.intervento);
+ $('modifyChange').onclick=()=>{d.close();openEditor('change',id)};
+ $('deleteChange').onclick=()=>remove('change',id);
+ $('dismissChange').onclick=()=>d.close();
+ d.showModal()
+}
+function topField(value){
+ return field('Top',input('tech_top',value||'','text','maxlength="200" placeholder="Es. abete massello, acero fiammato"'))
+}
+const hollow=kind=>kind==='acoustic'||kind==='classical';
+const acousticOptions=acousticFields.filter(([k])=>['cutaway','electronics'].includes(k));
+const TECH_FIELDS=[['serial','Numero di serie'],['scale','Lunghezza scala'],['frets','Numero di tasti'],['fretType','Tipo di tasti'],['top','Top'],['nutWidth','Larghezza al capotasto','Es. 44,5 mm'],['neck','Materiale manico'],['fretboard','Materiale tastiera'],['neckProfile','Profilo manico'],['radius','Radius tastiera'],['bridge','Ponte'],['nut','Capotasto (materiale/modello)'],['gauge','Scalatura abituale']];
+// Gruppi mostrati nell'editor della scheda tecnica. Il pickup e la cassa acustica restano nelle loro sezioni.
+const TECH_GROUPS=[['Generale',['serial','bridge']],['Legni',['body','top','neck','fretboard']],['Scala e tasti',['scale','frets','fretType','radius']],['Manico',['neckProfile','nutWidth','nut']],['Corde e accordatura',['gauge','tuning','favorite']]];
+// Stesso ordine nella scheda in sola lettura. I campi vuoti non lasciano spazi: i '|' valgono solo come promemoria dei gruppi.
+const CARD_ORDER=['serial','bridge','|','body','top','neck','fretboard','|','scale','frets','fretType','radius','|','neckProfile','nutWidth','nut','gauge'];
+const PICKUP_FIELDS=[['pickupBridge','Pickup al ponte'],['pickupMiddle','Pickup centrale'],['pickupNeck','Pickup al manico']];
+// Maintain the original field ordering and old values for existing archive hashes.
+const TECH_STORE_KEYS=['serial','scale','frets','body','neck','fretboard','neckProfile','radius','pickups','bridge','tuning','gauge','nut','fretType','top','nutWidth',...acousticFields.map(([key])=>key)];
+const RATING_FIELDS=[['comfort','Comodità'],['softness','Morbidezza'],['bending','Bending'],['sound','Suono'],['duration','Durata']];
+const APPEARANCE={theme:'dark',accent:'amber',cardSize:'normal'};
+function techExtras(g){
+ const tech={};for(const key of TECH_STORE_KEYS){let v=String(g?.tecnica?.[key]??'').trim();if(v)tech[key]=v.slice(0,200)}
+ for(const [key] of PICKUP_FIELDS){if(g?.tecnica?.[key+'Absent']===true){tech[key+'Absent']=true;continue}let v=String(g?.tecnica?.[key]??'').trim();if(v)tech[key]=v.slice(0,200)}
+ for(const [k] of acousticOptions)if(g?.tecnica?.[k+'Absent']===true){delete tech[k];tech[k+'Absent']=true}
+ let w=Number(g?.intervalli?.warn),l=Number(g?.intervalli?.late),out=categoryData("guitar",g?.categoria);
+ if(Object.keys(tech).length)out.tecnica=tech;
+ if(Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w&&l<=3650)out.intervalli={warn:w,late:l};return out
+}
+function ratingExtras(c){
+ const score={};for(const [k] of RATING_FIELDS){let n=Number(c?.valutazione?.[k]);if(Number.isInteger(n)&&n>=1&&n<=5)score[k]=n;}
+ let note=String(c?.valutazione?.note??'').trim().slice(0,4000);if(note)score.note=note;
+ return Object.keys(score).length?{valutazione:score}:{}
+}
+// Versioni precedenti: una valutazione per ogni cambio. Ora ce n'è una sola per muta.
+function mergeRatings(items){
+ const out={};
+ for(const [k] of RATING_FIELDS){const a=items.map(x=>x.r[k]).filter(Number.isInteger);if(a.length)out[k]=Math.round(a.reduce((x,y)=>x+y,0)/a.length)}
+ const notes=[...new Set(items.filter(x=>x.r.note).sort((x,y)=>x.d.localeCompare(y.d)).map(x=>fmt(x.d)+': '+x.r.note))];
+ if(notes.length)out.note=notes.join('\n');
+ return ratingExtras({valutazione:out})
+}
+function appearanceExtras(s){
+ let out={};for(const [k,allowed] of [['theme',['dark','light']],['accent',['amber','blue','teal','purple']],['cardSize',['compact','normal','large']]])if(allowed.includes(s?.[k])&&s[k]!==APPEARANCE[k])out[k]=s[k];return out
+}
+function applyAppearance(){
+ const a={...APPEARANCE,...appearanceExtras(state.settings)};
+ document.documentElement.dataset.theme=a.theme;document.documentElement.dataset.accent=a.accent;document.documentElement.dataset.cardSize=a.cardSize;
+ $('appearanceTheme').value=a.theme;$('appearanceAccent').value=a.accent;$('appearanceSize').value=a.cardSize;
+}
+function guitarThresholds(g){return g?.intervalli||{warn:state.settings.warn,late:state.settings.late}}
+function currentChange(g){let a=related(g).filter(isChange);return a.find(c=>dayDiff(c.data)>=0)||a[0]}
+function toneForDays(d,g){let t=guitarThresholds(g);return d===null||d<0?'neutral':d>t.late?'red':d>t.warn?'yellow':'green'}
+function usageHTML(c,g){
+ const days=dayDiff(c?.data);if(days===null||days<0)return '';
+ const {late}=guitarThresholds(g),p=Math.max(0,Math.min(100,days/late*100)),tone=toneForDays(days,g);
+ let remaining=late-days,label=remaining>0?remaining+' giorni rimanenti':remaining===0?'Scadenza oggi':Math.abs(remaining)+' giorni oltre la soglia';
+ return '<div class="usage"><div class="usage-track" role="progressbar" aria-label="Tempo trascorso dall’ultimo cambio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(p)+'"><div class="usage-fill '+tone+'" style="width:'+p+'%"></div></div><div class="usage-label"><span>'+days+' giorni di utilizzo</span><span>'+esc(label)+'</span></div></div>'
+}
+function ratingValues(c){return RATING_FIELDS.map(([k])=>Number(c?.valutazione?.[k])).filter(n=>Number.isInteger(n)&&n>=1&&n<=5)}
+function ratingAverage(c){let a=ratingValues(c);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null}
+function reviewFormat(n){return n===null||!Number.isFinite(n)?'—':n.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+'/5'}
+function stringRating(s){
+ const r=s?.valutazione;
+ if(!r)return '<div class="string-rating"><span class="review-summary">Non valutata</span></div>';
+ const avg=ratingAverage(s),vals=RATING_FIELDS.filter(([k])=>r[k]).map(([k,label])=>'<span>'+label+' <strong>'+r[k]+'/5</strong></span>').join('');
+ return '<div class="string-rating"><span class="review-summary">'+(avg===null?'Solo note':'<span class="rating-star">★</span> '+reviewFormat(avg))+'</span>'+(vals?'<div class="review-values">'+vals+'</div>':'')+(r.note?'<p class="service-note muted">'+esc(r.note)+'</p>':'')+'</div>'
+}
+function renderDetail(title,body){$('detailNotice').hidden=true;$('detailTitle').textContent=title;$('detailBody').innerHTML=body;$('detailsDialog').scrollTop=0;if(!$('detailsDialog').open)$('detailsDialog').showModal();updateReadOnly();markForm($('detailsDialog'))}
+function showTechnical(id){
+ const g=state.chitarre.find(x=>x.id===id);if(!g)return;
+ const t=g.tecnica||{},i=g.intervalli||{};
+ const defs=new Map([...TECH_FIELDS.map(x=>x[0]==='fretType'?[...x,'Es. Medium Jumbo, Jumbo, Vintage']:x),...electricFields].map(x=>[x[0],x]));
+ const one=key=>key==='tuning'?tuningField(t.tuning):key==='favorite'?'<div class="fav-field" id="favoriteBox">'+favoriteField(g)+'</div>':key==='body'?'<div id="bodyField">'+techInputs([defs.get(key)],t)+'</div>':techInputs([defs.get(key)],t);
+ const groups=TECH_GROUPS.map(([title,keys])=>'<div class="detail-section"><h3>'+title+'</h3><div class="tech-grid">'+keys.map(one).join('')+'</div></div>').join('');
+ const optionRows=fields=>fields.map(([key,label,hint])=>'<div class="pickup-row"><div class="pickup-model">'+field(label,input('tech_'+key,t[key]||'','text','maxlength="200" placeholder="'+esc(hint||'Marca e modello')+'"'+(t[key+'Absent']?' disabled':'')))+'</div><label class="pickup-absent"><input type="checkbox" name="tech_'+key+'Absent" data-pickup-absent '+(t[key+'Absent']?'checked':'')+'><span>Non presente</span></label></div>').join('');
+ const legacy=t.pickups?'<details class="legacy-tech"><summary>Dati della scheda precedente</summary><p class="notice">Questi dati non vengono eliminati. Puoi trasferire i pickup nelle singole posizioni e cancellare le voci precedenti quando vuoi.</p><div class="tech-grid">'+(t.pickups?field('Pickup (voce precedente)',input('tech_pickups',t.pickups,'text','maxlength="200"')):'')+'</div></details>':'';
+ renderDetail('Scheda tecnica · '+g.modello,'<form id="techForm">'+field('Tipo di chitarra',kindSelect('guitar',g.categoria))+groups+'<div class="detail-section" id="electricSpec"><h3>Pickup</h3><div class="pickup-grid">'+optionRows(PICKUP_FIELDS)+'</div></div><div class="detail-section" id="acousticSpec"><h3>Cassa e amplificazione</h3><div class="tech-grid">'+techInputs(acousticFields.filter(x=>!acousticOptions.includes(x)),t)+'</div><div class="pickup-grid acoustic-options">'+optionRows(acousticOptions)+'</div></div>'+legacy+'<div class="detail-section"><h3>Intervalli cambio corde</h3><p class="notice">Lascia entrambi i campi vuoti per utilizzare le soglie generali ('+state.settings.warn+' / '+state.settings.late+' giorni).</p><div class="tech-grid">'+field('Attenzione (giorni)',input('warn',i.warn??'','number','min="1" max="3649" step="1" placeholder="'+state.settings.warn+'"'))+field('Sostituzione (giorni)',input('late',i.late??'','number','min="2" max="3650" step="1" placeholder="'+state.settings.late+'"'))+'</div></div><div class="formactions"><button type="button" class="secondary" data-close-detail>Annulla</button><button class="btn" type="submit">Salva scheda</button></div></form>');
+ 
+ const syncSpec=()=>{const acoustic=hollow($('techForm').elements.categoria.value);$('electricSpec').hidden=acoustic;$('bodyField').hidden=acoustic;$('acousticSpec').hidden=!acoustic};
+ syncSpec();setupTuning();markForm($('detailsDialog'));
+ $('techForm').addEventListener('change',e=>{if(e.target.name==='categoria'){syncSpec();$('favoriteBox').innerHTML=favoriteField({...g,categoria:e.target.value})}if(e.target.hasAttribute('data-pickup-absent')){let model=e.target.closest('.pickup-row').querySelector('.pickup-model input');model.disabled=e.target.checked}});
+ $('techForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),get=k=>String(fd.get(k)||'').trim(),w=get('warn'),l=get('late');if((w||l)&&(!w||!l||!Number.isInteger(Number(w))||!Number.isInteger(Number(l))||Number(w)<1||Number(l)<=Number(w)||Number(l)>3650)){notify('Inserisci entrambe le soglie; la sostituzione deve essere successiva all’attenzione.');return}if(commit(s=>{let item=s.chitarre.find(x=>x.id===id);if(!item)return;delete item.categoria;delete item.tecnica;delete item.intervalli;const tech=Object.fromEntries(TECH_STORE_KEYS.map(k=>[k,get('tech_'+k)]));for(const [k] of [...PICKUP_FIELDS,...acousticOptions]){tech[k]=get('tech_'+k);tech[k+'Absent']=fd.get('tech_'+k+'Absent')!==null}saveTuning(s,tech);item.preferita=get("favorite");Object.assign(item,techExtras({categoria:get('categoria'),tecnica:tech,intervalli:{warn:w,late:l}}))})){$('detailsDialog').close();notify('Scheda tecnica salvata.')}})
+}
+function showRating(id){
+ const s=state.corde.find(x=>x.id===id);if(!s)return;
+ const r=s.valutazione||{};
+ const html=RATING_FIELDS.map(([key,label])=>'<fieldset class="rate-field"><legend>'+label+'</legend><div class="rate-stars">'+[0,1,2,3,4,5].map(n=>'<label class="rate-option'+(n>0&&n<=Number(r[key])?' marked':'')+'"><input type="radio" name="rate_'+key+'" value="'+n+'" '+(n===(Number(r[key])||0)?'checked':'')+' aria-label="'+(n?n+' su 5':'Non valutato')+'"><span>'+(n?'★':'—')+'</span></label>').join('')+'</div></fieldset>').join('');
+ renderDetail('Valutazione corde','<p class="muted"><strong>'+esc(s.marca)+'</strong></p><p class="notice">Una sola valutazione per questa muta, che puoi aggiornare quando vuoi. Compare soltanto qui, in Corde.</p><form id="ratingForm">'+html+field('Note sulla valutazione','<textarea name="ratingNote" maxlength="4000" placeholder="Sensazioni, bending, timbro, durata o altri aspetti specifici…">'+esc(r.note||'')+'</textarea>')+'<p class="notice">Da 1 a 5 stelle. Usa il trattino (—) per lasciare un criterio senza voto o per toglierlo. Il voto sulla durata è il tuo giudizio: i giorni reali fra i cambi si calcolano a parte.</p><div class="formactions"><button type="button" class="secondary" data-close-detail>Annulla</button><button type="submit" class="btn" data-mutation>Salva valutazione</button></div>'+(s.valutazione?'<button type="button" class="danger" id="delRating" data-mutation>Elimina valutazione</button>':'')+'</form>');
+ const apply=rating=>{
+  const extra=rating?ratingExtras({valutazione:rating}):{};
+  if(commit(x=>{const row=x.corde.find(y=>y.id===id);if(!row)return;delete row.valutazione;Object.assign(row,extra)})){$('detailsDialog').close();notify(extra.valutazione?'Valutazione salvata.':'Valutazione rimossa.')}
+ };
+ $('ratingForm').addEventListener('change',e=>{if(e.target.type!=='radio')return;let group=e.target.closest('.rate-field'),n=Number(e.target.value);group.querySelectorAll('.rate-option').forEach((el,i)=>el.classList.toggle('marked',i>0&&i<=n))});
+ $('ratingForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),rating=Object.fromEntries(RATING_FIELDS.map(([k])=>[k,fd.get('rate_'+k)]));rating.note=fd.get('ratingNote');apply(rating)});
+ if(s.valutazione)$('delRating').onclick=async()=>{if(await ask({detail:true,title:'Eliminare la valutazione?',subject:[s.marca],message:'Verranno eliminati i voti e le note di questa muta.',action:'Elimina',danger:true,icon:'trash'}))apply(null)}
+}
+
+const KEY='stringlab.archive.v1', blank=()=>({chitarre:[],corde:[],cambi:[],metadata:{versione:'1.0',dataBackup:null},settings:{warn:180,late:365,recent:4,clock:true,guitarSort:'added-asc',stringSort:'added-asc'}});
+let state=blank(), page='home', edit=null, newPhoto=null, photoRemoved=false, photoPending=false, photoRequest=0, toastTimer;
+const MAX_PHOTO_BYTES=1.5*1024*1024;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const goodDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+const dayDiff=d=>goodDate(d)?Math.floor((Date.parse(today())-Date.parse(d))/86400000):null;
+const fmt=d=>goodDate(d)?d.split('-').reverse().join('/'):'—';
+const safePhoto=v=>typeof v==='string'&&(/^(https?:\/\/)/i.test(v)||/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(v))?v:'';
+const SORT_MODES=['name-asc','name-desc','added-desc','added-asc'];
+function createdAt(record){let explicit=record?.createdAt;if(typeof explicit==='string'&&explicit.trim()&&!isNaN(Date.parse(explicit)))return new Date(explicit).toISOString();let id=String(record?.id??''), ms=NaN;if(/^\d{13}$/.test(id))ms=Number(id);else if(/^[0-9a-z]{7,10}-[0-9a-z]{6,12}$/i.test(id))ms=parseInt(id.split('-')[0],36);return Number.isFinite(ms)&&ms>=Date.UTC(2000,0,1)&&ms<=Date.now()+86400000?new Date(ms).toISOString():null}
+function archiveOrder(records,key,mode){return records.map((record,index)=>({record,index,time:Date.parse(createdAt(record)||'')})).sort((a,b)=>{if(mode==='name-asc'||mode==='name-desc'){let d=String(a.record[key]||'').localeCompare(String(b.record[key]||''),'it',{sensitivity:'base',numeric:true});return (mode==='name-desc'?-d:d)||a.index-b.index}let at=Number.isFinite(a.time)?a.time:a.index,bt=Number.isFinite(b.time)?b.time:b.index;return (mode==='added-desc'?bt-at:at-bt)||(mode==='added-desc'?b.index-a.index:a.index-b.index)}).map(x=>x.record)}
+const orderedGuitars=()=>state.settings.guitarSort==='manual'?[...state.chitarre]:archiveOrder(state.chitarre,'modello',state.settings.guitarSort);
+const orderedStrings=()=>archiveOrder(state.corde,'marca',state.settings.stringSort);
+function addedLabel(record){let d=createdAt(record);return d?' · Aggiunta: '+new Date(d).toLocaleDateString('it-IT'):''}
+function normalized(raw){if(!raw||!['chitarre','corde','cambi'].every(k=>Array.isArray(raw[k])))throw Error('Formato backup non valido.');const s=blank();const strs=(v)=>typeof v==='string'?v:String(v??'');let seen=new Set();const id=o=>{let i=strs(o.id)||uid();if(i==='__archived'||seen.has(i))throw Error('Identificatore duplicato o riservato. Controlla il backup.');seen.add(i);return i};for(const g of raw.chitarre){if(!g||typeof g!=='object'||typeof g.modello!=='string'||!g.modello.trim())throw Error('Chitarra non valida nel backup.');s.chitarre.push({id:id(g),modello:strs(g.modello),anno:strs(g.anno),note:strs(g.note),foto:safePhoto(g.foto),createdAt:createdAt(g),...techExtras(g),...guitarLog(g)})}seen=new Set();for(const c of raw.corde){if(!c||typeof c!=='object'||typeof c.marca!=='string'||!c.marca.trim())throw Error('Muta non valida nel backup.');s.corde.push({id:id(c),marca:strs(c.marca),foto:safePhoto(c.foto),createdAt:createdAt(c),...categoryData('string',c.categoria),...(tracked(c)?{stock:c.stock}:{}),...ratingExtras(c)})}seen=new Set();const legacy=new Map();for(const c of raw.cambi){
+ if(c?.tipo!==undefined&&!['maintenance','both','change'].includes(c.tipo))throw Error('Tipo di registrazione sconosciuto.');
+ if(c?.tipo==='maintenance'||c?.tipo==='both'){
+  if(typeof c.intervento!=='string'||!c.intervento.trim())throw Error('Manutenzione senza descrizione.');
+  if(c.tipo==='maintenance'&&(c.marca||c.stringId||c.valutazione||c.fotoCorda))throw Error('Manutenzione con dati di una muta. Controlla il backup.');
+ }
+ if(!c||typeof c!=='object'||typeof c.modello!=='string'||!c.modello.trim()||(isChange(c)&&(typeof c.marca!=='string'||!c.marca.trim()))||!goodDate(c.data))throw Error('Cambio non valido nel backup.');const g=strs(c.guitarId)?s.chitarre.find(x=>x.id===strs(c.guitarId)):s.chitarre.find(x=>x.modello===c.modello), st=!isChange(c)?null:strs(c.stringId)?s.corde.find(x=>x.id===strs(c.stringId)):s.corde.find(x=>x.marca===c.marca);s.cambi.push({id:id(c),guitarId:g?.id||strs(c.guitarId),stringId:st?.id||strs(c.stringId),modello:strs(c.modello),marca:strs(c.marca),intervento:strs(c.intervento),data:c.data,fotoChitarra:c.fotoChitarra===undefined?(g?.foto||''):safePhoto(c.fotoChitarra),fotoCorda:c.fotoCorda===undefined?(st?.foto||''):safePhoto(c.fotoCorda),...(c.tipo?{tipo:c.tipo}:{}),...(isChange(c)&&c.taken===true?{taken:true}:{})});const old=isChange(c)&&st?ratingExtras(c).valutazione:null;if(old){if(!legacy.has(st.id))legacy.set(st.id,[]);legacy.get(st.id).push({r:old,d:c.data})}}raw.chitarre.forEach((g,i)=>{const t=s.chitarre[i];for(const m of legacyMods(g))s.cambi.push({id:m.id&&m.id!=='__archived'&&!seen.has(m.id)?(seen.add(m.id),m.id):uid(),guitarId:t.id,stringId:'',modello:t.modello,marca:'',intervento:m.intervento,data:m.data,fotoChitarra:t.foto,fotoCorda:'',tipo:'maintenance'})});for(const st of s.corde)if(!st.valutazione&&legacy.has(st.id))Object.assign(st,mergeRatings(legacy.get(st.id)));if(typeof raw.metadata?.dataBackup==='string'&&raw.metadata.dataBackup&&!isNaN(Date.parse(raw.metadata.dataBackup)))s.metadata.dataBackup=raw.metadata.dataBackup;let w=Number(raw.settings?.warn),l=Number(raw.settings?.late);if(Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w)s.settings={...s.settings,warn:w,late:l};let recent=Number(raw.settings?.recent);if([4,6,8,10].includes(recent))s.settings.recent=recent;if(typeof raw.settings?.clock==='boolean')s.settings.clock=raw.settings.clock;for(let key of ['guitarSort','stringSort'])if(SORT_MODES.includes(raw.settings?.[key]))s.settings[key]=raw.settings[key];Object.assign(s.settings,appearanceExtras(raw.settings));if(raw.settings?.guitarSort==='manual')s.settings.guitarSort='manual';
+ if(Array.isArray(raw.tunings)){const saved=userTunings(raw.tunings);if(saved.length)s.tunings=saved}
+ return cleanFavorites(s)}
+function storageCopy(next){let gs=new Map(next.chitarre.map(g=>[g.id,g.foto])),ss=new Map(next.corde.map(c=>[c.id,c.foto]));return {...next,cambi:next.cambi.map(c=>{let v={...c};if(c.fotoChitarra&&c.fotoChitarra===gs.get(c.guitarId))delete v.fotoChitarra;if(c.fotoCorda&&c.fotoCorda===ss.get(c.stringId))delete v.fotoCorda;return v})}}
+let cloudSaveHook=null;
+// A tab may write only the archive it actually read. Keep the original bytes for recovery.
+let diskRaw=null, diskMeta=null, damaged=false, blocked='', writer=false, releaseWriter;
+const SYNC_KEY='stringlab.rtdb.sync.v1';
+const staleMessage='Un’altra scheda ha modificato l’archivio. Copia eventuali modifiche non salvate e ricarica questa pagina.';
+function updateReadOnly(){
+ const off=!!blocked||damaged;
+ for(const el of document.querySelectorAll('[data-mutation],[data-action="more-change"],#modifyChange,#deleteChange,[data-action^="new-"],[data-action^="edit-"],[data-action^="delete-"],[data-action="technical-guitar"],[data-action="rate-string"],#saveThreshold,#resetSettings,#appearanceReset,#appearanceTheme,#appearanceAccent,#appearanceSize,#guitarSort,#stringSort,#warnDays,#lateDays,#showClock'))el.disabled=off;
+}
+function warnStorage(){
+ updateReadOnly();
+ const message=blocked||(damaged?'Archivio locale illeggibile. Le modifiche e la sincronizzazione automatica sono sospese. Scarica il file originale, poi importa un JSON valido o scegli la copia cloud in Impostazioni.':'');
+ $('storageGuard').hidden=!message;
+ $('storageText').textContent=message;
+ $('storageRaw').hidden=!damaged;
+ $('storageReload').hidden=!blocked;
+ $('clearData').disabled=!!message;
+ $('exportBackup').disabled=damaged;
+ $('importBackup').disabled=!!blocked;
+}
+function stopStorage(message){
+ blocked=message;writer=false;warnStorage();$('syncAlert').hidden=true;
+ $('cloudStatus').textContent='Sincronizzazione sospesa';
+ $('cloudSide').textContent='● Solo lettura';
+ $('cloudSideDetail').textContent='Controlla l’avviso nella pagina.';
+ $('cloudChoice').hidden=true;
+ $('cloudSyncNow').disabled=true;
+ $('cloudRetry').disabled=true;
+}
+function currentDisk(){
+ if(!writer||blocked)return false;
+ try{
+  if(localStorage.getItem(KEY)===diskRaw&&localStorage.getItem(SYNC_KEY)===diskMeta)return true;
+  stopStorage(staleMessage);
+ }catch{stopStorage('Archiviazione locale non disponibile. Consenti il salvataggio dei dati per questo sito e ricarica la pagina.')}
+ return false;
+}
+function mayWrite(repair=false){
+ if(!currentDisk()){notify(blocked||'Attendi il caricamento dell’archivio.');return false}
+ if(damaged&&!repair){
+  notify('Archivio protetto. Salva il file originale prima del ripristino.');return false
+ }
+ return true
+}
+function save(next=state,fromCloud=false,repair=false){
+ if(!mayWrite(repair))return false;
+ try{
+  const raw=JSON.stringify(storageCopy(next));
+  // An old link without its original archive must never turn a blank file into a cloud edit.
+  if((diskRaw===null||damaged)&&diskMeta!==null){localStorage.removeItem(SYNC_KEY);diskMeta=null}
+  localStorage.setItem(KEY,raw);diskRaw=raw;state=next;
+  if(damaged){damaged=false;warnStorage()}
+ }catch(e){notify('Impossibile salvare. Verifica lo spazio disponibile. La modifica non è stata registrata.');return false}
+ if(!fromCloud&&cloudSaveHook)try{cloudSaveHook()}catch(e){console.error(e)}
+ return true
+}
+let installed=false;
+function startWriter(){
+ const start=()=>{writer=true;if(!currentDisk())return;
+  if(installed){cloudSchedule();return}
+  installed=true;cloudInstall()};
+ if(!navigator.locks?.request){start();return}
+ navigator.locks.request(KEY+'.writer',{ifAvailable:true},lock=>{
+  if(!lock){stopStorage('StringLab è già aperto in un’altra scheda. Qui puoi solo consultare i dati. Per modificarli, chiudi l’altra scheda e ricarica questa pagina.');return}
+  return new Promise(resolve=>{releaseWriter=resolve;start()})
+ }).catch(()=>stopStorage('Impossibile riservare l’archivio. Chiudi le altre schede di StringLab e ricarica la pagina.'))
+}
+window.addEventListener('storage',e=>{if(writer&&(e.key===null||[KEY,SYNC_KEY,CLOUD_CFG].includes(e.key))){if(e.key===CLOUD_CFG)stopStorage('La configurazione Firebase è cambiata. Ricarica la pagina.');else currentDisk()}});
+window.addEventListener('pagehide',()=>{writer=false;releaseWriter?.()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!blocked)startWriter()});
+$('storageRaw').onclick=()=>{if(damaged&&diskRaw!==null)download(new Blob([diskRaw],{type:'application/octet-stream'}),'StringLab-originale-'+today()+'.txt')};
+$('storageReload').onclick=()=>location.reload();
+// Copy mutable records without serializing every historical photo.
+function draftCopy(value){
+ if(!value||typeof value!=='object')return value;
+ if(Array.isArray(value))return value.map(draftCopy);
+ const copy={...value};
+ for(const key of Object.keys(copy))if(typeof copy[key]==='object')copy[key]=draftCopy(copy[key]);
+ return copy
+}
+function commit(fn){let n=draftCopy(state);fn(n);cleanFavorites(n);if(save(n)){render();return true}return false}
+function notify(msg){if($('detailsDialog').open){$('detailNotice').textContent=msg;$('detailNotice').hidden=false;return}if($('editor').open){$('editorNotice').textContent=msg;$('editorNotice').hidden=false;return}$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4300)}
+try{
+ diskRaw=localStorage.getItem(KEY);diskMeta=localStorage.getItem(SYNC_KEY);
+ if(diskRaw!==null)try{state=normalized(JSON.parse(diskRaw))}catch{damaged=true}
+}catch{stopStorage('Archiviazione locale non disponibile. Consenti il salvataggio per questo sito e ricarica la pagina.')}
+warnStorage();
+const sorted=()=>[...state.cambi].sort((a,b)=>b.data.localeCompare(a.data)||b.id.localeCompare(a.id));
+const guitar=c=>state.chitarre.find(g=>g.id===c.guitarId);
+const string=c=>state.corde.find(s=>s.id===c.stringId);
+const gname=c=>guitar(c)?.modello||c.modello;
+const sname=c=>string(c)?.marca||c.marca;
+const related=g=>sorted().filter(c=>c.guitarId===g.id);
+function status(date,g,home=false){let d=dayDiff(date);if(d===null)return '<span class="status neutral">Mai registrato</span>';let css=toneForDays(d,g),label=d<0?'Programmato':home?(css==='red'?'Da controllare':css==='yellow'?'Attenzione':'In regola'):d===0?'Oggi':d+' giorni fa';return '<span class="status '+css+'">'+label+'</span>'}
+function empty(text){return '<div class="empty">'+esc(text)+'</div>'}
+// Reuse visible images across refreshes. Do not put base64 data into generated HTML.
+const imageLists=new WeakMap();
+function mountPhotos(id,rows,selector,fallback){
+ const root=$(id),previous=imageLists.get(root);
+ previous?.observer?.disconnect();
+ const current={items:new Map()};
+ imageLists.set(root,current);
+ function load(slot){
+  const entry=current.items.get(slot.dataset.photoKey);
+  if(!entry||entry.image||imageLists.get(root)!==current)return;
+  const src=safePhoto(entry.src);
+  if(!src)return;
+  const image=document.createElement('img');
+  entry.image=image;
+  image.alt='';image.decoding='async';
+  if(id!=='statusList')image.addEventListener('load',()=>{
+   entry.portrait=image.naturalHeight>image.naturalWidth*1.12;
+   image.parentElement?.classList.toggle('portrait',entry.portrait)
+  },{once:true});thumbnail(image,entry,id);
+  image.onerror=()=>{const parent=image.parentElement;if(parent)parent.textContent=fallback;entry.image=null};
+  slot.replaceChildren(image);image.src=src
+ }
+ if(typeof IntersectionObserver==='function'){
+  current.observer=new IntersectionObserver(events=>{
+   for(const event of events)if(event.isIntersecting){
+    current.observer.unobserve(event.target);load(event.target)
+   }
+  },{rootMargin:'320px 0px'})
+ }
+ root.querySelectorAll(selector).forEach((slot,i)=>{
+  const row=rows[i];if(!row?.foto)return;
+  const old=previous?.items.get(row.id);
+  const entry=old?.src===row.foto?old:{src:row.foto,image:null};
+  photoControl(slot,row);current.items.set(row.id,entry);slot.dataset.photoKey=row.id;
+  if(entry.image){slot.classList.toggle('portrait',!!entry.portrait);slot.replaceChildren(entry.image)}
+  else if(current.observer)current.observer.observe(slot);
+  else load(slot)
+ })
+}
+
+function table(rows){
+ if(!rows.length)return empty('Nessuna registrazione.');
+ return '<ul class="log-list">'+rows.map(c=>{
+ const name=gname(c),set=sname(c),date=fmt(c.data);
+  const days=dayDiff(c.data),when=isChange(c)?status(c.data,guitar(c)):'<span class="status">'+(days<0?'Programmata':days===0?'Oggi':days===1?'Ieri':days+' giorni fa')+'</span>';
+ return '<li class="'+(isChange(c)?'with-strings':'service-only')+'"><div class="log-main"><span class="record-kind">'+recordName(c)+'</span><strong>'+esc(name)+'</strong>'+(isChange(c)?'<span>'+esc(set)+'</span>':'')+(c.intervento?'<p>'+esc(c.intervento)+'</p>':'')+'</div><div class="log-date"><time datetime="'+esc(c.data)+'">'+date+'</time>'+when+'</div><div class="log-actions">'+'<button type="button" class="more-change" aria-haspopup="dialog" aria-label="Altre azioni per '+esc(name)+' del '+date+'" data-action="more-change" data-id="'+esc(c.id)+'"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></li>'
+ }).join('')+'</ul>'
+}
+function tileHTML(value,name,selected,target){return '<button type="button" class="guitar-tile'+(selected?' selected':'')+'" data-picker="'+esc(target)+'" data-value="'+esc(value)+'" aria-pressed="'+(selected?'true':'false')+'"><span>'+esc(name)+'</span></button>'}
+function options(control,items,placeholder,name){let old=control.value,id=control.id;control.value=items.some(x=>x.id===old)?old:'';let tiles=$(id+'Tiles');if(!tiles)return;tiles.innerHTML=(id==='changeFilter'?tileHTML('','Tutte',!control.value,id):'')+items.map(x=>tileHTML(x.id,x[name],control.value===x.id,id)).join('');if(!items.length&&id!=='changeFilter')tiles.innerHTML='<span class="muted">Nessuna chitarra registrata.</span>'}
+function updatePicker(id,value){let el=$(id);if(!el)return;el.value=value;let tiles=$(id+'Tiles');if(tiles)tiles.querySelectorAll('button[data-picker]').forEach(x=>{let on=x.dataset.value===value;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});if(id==='changeFilter')renderChanges()}
+function guitarRadio(items,val,item){let a=items.map(g=>({id:g.id,n:g.modello}));if(item&&!items.some(g=>g.id===val))a.push({id:'__archived',n:item.modello+' (archiviata)'});return '<fieldset class="guitar-fieldset"><legend>Chitarra</legend><div class="guitar-tiles radio-tiles">'+a.map(g=>'<label class="guitar-radio"><input type="radio" name="guitarId" value="'+esc(g.id)+'" required '+(g.id===val||(g.id==='__archived'&&item&&!items.some(x=>x.id===val))?'checked':'')+'><span>'+esc(g.n)+'</span></label>').join('')+'</div></fieldset>'}
+// The period controls only statistics. History and maintenance stay complete.
+const periods={'all':'Tutto','24':'2 anni','12':'1 anno','6':'6 mesi','3':'3 mesi'};
+let period='all';
+function startDate(months,end=today()){
+ if(!['24','12','6','3'].includes(months))return '';
+ const [y,m,d]=end.split('-').map(Number),last=new Date(Date.UTC(y,m-Number(months),0));
+ last.setUTCDate(Math.min(d,last.getUTCDate()));return last.toISOString().slice(0,10)
+}
+function periodRows(rows,end=today()){
+ const start=startDate(period,end);
+ return rows.filter(c=>c.data<=end&&(!start||c.data>=start))
+}
+function dateCaption(){
+ const start=startDate(period);
+ return start?'Dal '+fmt(start)+' al '+fmt(today()):'Tutto lo storico fino al '+fmt(today())
+}
+function periodControl(id,label){
+ return '<div class="period-control"><select id="'+id+'" aria-label="'+label+'">'+['all','24','12','6','3'].map(k=>'<option value="'+k+'">'+periods[k]+'</option>').join('')+'</select><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+}
+function installPeriod(){
+ for(const [id,label] of [['periodHome','Periodo del grafico per chitarra'],['periodChanges','Periodo del grafico delle mute']]){
+  $(id+'Box').innerHTML=periodControl(id,label);
+  $(id).addEventListener('change',()=>setPeriod($(id).value))
+ }
+ setPeriod(period)
+}
+function setPeriod(value){
+ period=Object.hasOwn(periods,value)?value:'all';
+ for(const id of ['periodHome','periodChanges'])$(id).value=period;
+ renderOverviewChart();renderStringChart()
+}
+function groupId(c,guitar){
+ const id=guitar?c.guitarId:c.stringId;
+ return id?'id:'+id:'label:'+(guitar?gname(c):sname(c))
+}
+function tally(rows,guitar=true){
+ const m=new Map();
+ for(const c of rows){
+  const key=groupId(c,guitar);
+  if(!m.has(key))m.set(key,{name:guitar?gname(c):sname(c),key,rows:[]});
+  m.get(key).rows.push(c)
+ }
+ return [...m.values()].sort((a,b)=>b.rows.length-a.rows.length||a.name.localeCompare(b.name,'it'))
+}
+function graphColors(){
+ const theme=document.documentElement.dataset;
+ const names=['amber','teal','blue','purple','rose','lime'];
+ const palette=theme.theme==='light'?['#c36a20','#158a7c','#407ab6','#8663b3','#c44f6b','#718b30']:['#f9a54e','#59cdb4','#7eaeff','#c6a4ef','#f18398','#b4c971'];
+ const i=names.indexOf(theme.accent);if(i>0)palette.unshift(palette.splice(i,1)[0]);return palette
+}
+function colorAt(i){
+ const p=graphColors();return p[i]||'hsl('+Math.round(i*137.5%360)+' 60% '+(document.documentElement.dataset.theme==='light'?'42':'67')+'%)'
+}
+function chartLine(name,n,total,color){
+ const percent=(100*n/total).toLocaleString('it-IT',{maximumFractionDigits:1});
+ return '<li><i style="background:'+color+'"></i><span>'+esc(name)+'</span><b>'+n+'</b><small>'+percent+'%</small></li>'
+}
+function counts(){return tally(changesOnly()).map(g=>[g.name,g.rows.length])}
+function renderOverviewChart(){
+ const all=changesOnly(),rows=periodRows(all),total=rows.length;
+ $('metricC').textContent=String(all.length);$('homeRange').textContent=dateCaption();
+ if(!total){$('homeChart').innerHTML=empty(all.length?'Nessun cambio nel periodo scelto.':'Il grafico apparirà dopo il primo cambio corde.');return}
+ let parts='',list='',offset=0;
+ const tools=tally(rows),colors=new Map(tally(changesOnly()).map((g,i)=>[g.key,colorAt(i)]));
+ for(const g of tools){
+  const n=g.rows.length,share=100*n/total,space=tools.length===1?0:Math.min(.86,share*.16),color=colors.get(g.key);
+  parts+='<circle cx="64" cy="64" r="52" pathLength="100" stroke="'+color+'" stroke-dasharray="'+(share-space)+' '+(100-share+space)+'" stroke-dashoffset="'+(-offset-space/2)+'"/>';
+  offset+=share;list+=chartLine(g.name,n,total,color)
+ }
+ $('homeChart').innerHTML='<div class="chart-ring"><svg viewBox="0 0 128 128" aria-hidden="true"><g fill="none" stroke-width="15" transform="rotate(-90 64 64)">'+parts+'</g></svg><div><strong>'+total+'</strong><span>'+(total===1?'cambio':'cambi')+'</span></div></div><ul class="chart-legend">'+list+'</ul>'
+}
+function matchingChanges(filter=logFilter){
+ const q=$('changeSearch').value.toLowerCase().trim(),id=$('changeFilter').value;
+ return sorted().filter(c=>(filter==='all'||(filter==='strings'?isChange(c):isService(c)))&&(!id||c.guitarId===id)&&(gname(c)+' '+recordName(c)+' '+sname(c)+' '+c.intervento+' '+c.data).toLowerCase().includes(q))
+}
+function stringChartData(){
+ const rows=periodRows(matchingChanges('strings')),sets=tally(changesOnly(),false),colors=new Map(sets.map((x,i)=>[x.key,colorAt(i)]));
+ return {rows,colors,guitars:tally(rows).map(g=>({...g,sets:tally(g.rows,false)}))}
+}
+function renderStringChart(){
+ const {rows,colors,guitars}=stringChartData();
+ $('exportPDF').disabled=!rows.length;
+ $('stringsRange').textContent=dateCaption()+(($('changeFilter').value||$('changeSearch').value.trim())?' · Filtri della cronologia attivi':'');
+ $('categoryChart').innerHTML=guitars.map(g=>{
+  const total=g.rows.length;
+  const bars=g.sets.map(s=>'<i style="flex:'+s.rows.length+';background:'+colors.get(s.key)+'"></i>').join('');
+  const list=g.sets.map(s=>chartLine(s.name,s.rows.length,total,colors.get(s.key))).join('');
+  return '<section class="set-group"><div class="set-title"><h3>'+esc(g.name)+'</h3><span>'+total+(total===1?' cambio':' cambi')+'</span></div><div class="stack-bar" aria-hidden="true">'+bars+'</div><ul class="chart-legend">'+list+'</ul></section>'
+ }).join('')||empty('Nessun cambio per il periodo e i filtri selezionati.')
+}
+function renderChanges(){
+ const rows=matchingChanges();renderLog('changeTable',rows,state.cambi.length?'Nessun risultato per questi filtri.':'Nessuna registrazione.');
+ renderStringChart();updateReadOnly()
+}
+function render(){ applyAppearance();$('metricG').textContent=state.chitarre.length;$('metricB').textContent=state.metadata.dataBackup?new Date(state.metadata.dataBackup).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):'Mai eseguito';renderOverviewChart();$('statusList').innerHTML=state.chitarre.length?state.chitarre.map(g=>{let c=currentChange(g);return '<div class="status-row"><div class="status-thumb" aria-hidden="true">♫</div><div class="status-info"><strong>'+esc(g.modello)+'</strong><div class="muted">'+(c?esc(sname(c))+' · '+fmt(c.data):'Nessun cambio registrato')+'</div>'+usageHTML(c,g)+'</div>'+status(c?.data,g,true)+'</div>'}).join(''):empty('Aggiungi il tuo primo strumento.');mountPhotos('statusList',state.chitarre,'.status-thumb','♫');$('warnDays').value=state.settings.warn;$('lateDays').value=state.settings.late;$('showClock').checked=state.settings.clock;$('clock').hidden=!state.settings.clock;$('settingsBackup').textContent=$('metricB').textContent;$('settingsGuitars').textContent=state.chitarre.length;$('settingsStrings').textContent=state.corde.length;$('settingsChanges').textContent=changesOnly().length;$('settingsServices').textContent=state.cambi.filter(isService).length;$('archiveSize').textContent='Archivio locale · '+(new TextEncoder().encode(diskRaw||JSON.stringify(storageCopy(state))).length/1000000).toLocaleString('it-IT',{maximumFractionDigits:3})+' MB';refreshHome();updateLegend();updateReadOnly();options($('changeFilter'),orderedGuitars(),'Tutte le chitarre','modello');renderGuitars();renderStrings();renderChanges()}
+// Only show the disclosure control if the description exceeds its three-line preview.
+function syncGuitarDescriptions(){
+  for(const box of $('guitarCards').querySelectorAll('.guitar-description')){
+    const note=box.querySelector('.guitar-note'), button=box.querySelector('.note-toggle');
+    // Panoramica can render cards while the Chitarre page is hidden.
+    if(!note.clientHeight)continue;
+    const collapsedHeight=3*parseFloat(getComputedStyle(note).lineHeight);
+    const long=note.scrollHeight>collapsedHeight+1;
+    if(!long){
+      note.classList.remove('expanded');
+      button.setAttribute('aria-expanded','false');
+      button.textContent='Mostra altro';
+    }
+    if(long)note.classList.add('is-truncated');else note.classList.remove('is-truncated');
+    button.hidden=!long;
+  }
+}
+function toggleGuitarDescription(button){
+  const note=button.closest('.guitar-description').querySelector('.guitar-note');
+  const expanded=note.classList.toggle('expanded');
+  button.setAttribute('aria-expanded',String(expanded));
+  button.textContent=expanded?'Mostra meno':'Mostra altro';
+  syncGuitarCardAlignment();
+}
+// A preview shows exactly three logical rows, regardless of unavailable fields or text length.
+function syncGuitarTechnicalCards(){
+ for(const section of $('guitarCards').querySelectorAll('.guitar-tech-card')){
+  const grid=section.querySelector('.guitar-tech-grid'),button=section.querySelector('[data-tech-toggle]');
+  if(!grid||!button||!grid.clientWidth)continue;
+  const wasExpanded=grid.classList.contains('expanded');
+  grid.classList.remove('expanded');
+  const moreRows=grid.children.length>3;
+  let longText=false;
+  for(const item of grid.querySelectorAll('dt,dd')){
+   const clipped=item.clientHeight>0&&item.scrollHeight>item.clientHeight+1;
+   item.classList.toggle('tech-clipped',clipped);
+   if(clipped)longText=true;
+  }
+  const more=moreRows||longText,expanded=wasExpanded&&more;
+  grid.classList.toggle('more-rows',moreRows);
+  grid.classList.toggle('expanded',expanded);
+  button.hidden=!more;
+  button.setAttribute('aria-expanded',String(expanded));
+  button.setAttribute('aria-label',(expanded?'Mostra meno':'Mostra altro')+' della scheda tecnica');
+  button.textContent=expanded?'Mostra meno':'Mostra altro';
+ }
+}
+// Match each section within the same visual row. Grid stretch and auto margins keep footers aligned.
+function syncGuitarCardAlignment(){
+ const cards=Array.from($('guitarCards').querySelectorAll('.instrument'));
+ if(!cards.length||!cards[0].clientWidth)return;
+ const selectors=['.guitar-card-heading','.guitar-tech-card','.g-tools','.guitar-description','.guitar-card-meta'];
+ for(const card of cards)for(const selector of selectors){const el=card.querySelector(selector);if(el)el.style.minHeight=''}
+ const groups=new Map();
+ for(const card of cards){const key=card.offsetTop;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(card)}
+ for(const group of groups.values()){
+  if(group.length<2)continue;
+  for(const selector of selectors){
+   const blocks=group.map(card=>card.querySelector(selector)).filter(Boolean);
+   const height=Math.ceil(Math.max(0,...blocks.map(el=>el.getBoundingClientRect().height)));
+   for(const el of blocks)el.style.minHeight=height+'px';
+  }
+ }
+}
+function syncGuitarLayouts(){
+ syncGuitarDescriptions();syncGuitarTechnicalCards();syncGuitarCardAlignment();
+}
+function toggleGuitarTechnical(button){
+ const grid=button.closest('.guitar-tech-card').querySelector('.guitar-tech-grid');
+ if(!grid)return;
+ grid.classList.toggle('expanded');
+ syncGuitarLayouts();
+}
+
+// Read-only card view; the existing technical editor remains the source of truth.
+function guitarTechnicalCard(g,index=0){
+ const t=g.tecnica||{},rows=[];let pending=[];
+ const spec=(label,value,absent=false)=>{const v=String(value??'').trim();return v?'<dl class="guitar-tech-item"><dt>'+esc(label)+'</dt><dd'+(absent?' class="tech-absent"':'')+'>'+esc(v)+'</dd></dl>':''};
+ const flush=()=>{if(pending.length){rows.push('<div class="guitar-tech-row">'+pending.join('')+'</div>');pending=[]}};
+ const addItem=item=>{if(item){pending.push(item);if(pending.length===2)flush()}};
+ const add=(label,value,absent=false)=>addItem(spec(label,value,absent));
+ const labels=new Map([...TECH_FIELDS,...electricFields,...acousticFields].map(x=>[x[0],x[1]]));
+ for(const key of [...CARD_ORDER,...(hollow(g.categoria)?acousticFields.map(x=>x[0]):[])]){
+  if(key==='|')continue
+  if(key==='body'&&hollow(g.categoria))continue;
+  const label=labels.get(key);
+  if(key==='frets'){addItem(spec(label,t.frets));addItem(spec('Tipo di tasti',t.fretType));continue}
+  if(key==='fretType')continue;
+  if(t[key+'Absent'])add(label,'Non presente',true);else add(label,t[key]);
+ }
+ if(!hollow(g.categoria))for(const [key,label] of PICKUP_FIELDS){const absent=t[key+'Absent']===true;add(label,absent?'Non presente':t[key],absent)}
+ // Preserve visibility of any data entered with earlier releases.
+ add('Pickup (voce precedente)',t.pickups);add('Accordatura',t.tuning);
+ if(g.intervalli){add('Attenzione corde',g.intervalli.warn+' giorni');add('Sostituzione corde',g.intervalli.late+' giorni')}
+ flush();
+ return '<section class="guitar-tech-card"><div class="guitar-tech-head"><h3>Scheda tecnica</h3><button type="button" class="guitar-tech-edit" data-action="technical-guitar" data-id="'+esc(g.id)+'" aria-label="Modifica scheda tecnica di '+esc(g.modello)+'"><span aria-hidden="true">✎</span> Modifica</button></div>'+(rows.length?'<div class="guitar-tech-grid'+(rows.length>3?' more-rows':'')+'" id="guitar-tech-'+index+'">'+rows.join('')+'</div><button type="button" class="note-toggle guitar-tech-toggle" data-tech-toggle aria-controls="guitar-tech-'+index+'" aria-expanded="false" aria-label="Mostra altro della scheda tecnica"'+(rows.length>3?'':' hidden')+'>Mostra altro</button>':'<p class="guitar-tech-empty">Nessun dato tecnico registrato.</p>')+'</section>'
+}
+function renderGuitars(){$('guitarSort').value=state.settings.guitarSort;let q=$('guitarSearch').value.toLowerCase(), gs=orderedGuitars().filter(g=>belongs('guitar',g)&&(g.modello+' '+g.anno+' '+g.note+' '+Object.values(g.tecnica||{}).join(' ')).toLowerCase().includes(q));$('guitarCards').innerHTML=gs.length?gs.map((g,i)=>'<article class="panel instrument"><div class="photo">♫</div><div class="instrumentbody"><div class="guitar-card-heading">'+badge('guitar',g)+'<h2>'+esc(g.modello)+'</h2><p class="muted">'+esc(g.anno||'Anno non indicato')+esc(addedLabel(g))+'</p></div>'+orderControls(g)+duration('guitar',g.id)+guitarTechnicalCard(g,i)+guitarTools(g)+'<div class="guitar-description"><h3>Descrizione e note</h3><p class="guitar-note" id="guitar-note-'+i+'">'+esc(g.note||'Nessuna descrizione')+'</p><button type="button" class="note-toggle" data-note-toggle aria-expanded="false" aria-controls="guitar-note-'+i+'" hidden>Mostra altro</button></div><div class="guitar-card-meta"><div>'+status(currentChange(g)?.data,g)+'</div></div><div class="guitar-actions"><button class="iconbtn" data-action="edit-guitar" data-id="'+esc(g.id)+'">Modifica</button><button class="iconbtn" data-action="delete-guitar" data-id="'+esc(g.id)+'">Elimina</button></div></div></article>').join(''):empty(q||$('guitarKindFilter').value?'Nessun risultato.':'Nessuna chitarra. Aggiungi il tuo primo strumento.');mountPhotos('guitarCards',gs,'.photo','♫');syncGuitarLayouts();updateReadOnly()}
+function renderStrings(){$('stringSort').value=state.settings.stringSort;let q=$('stringSearch').value.toLowerCase(), ss=orderedStrings().filter(s=>belongs('string',s)&&s.marca.toLowerCase().includes(q));$('stringCards').innerHTML=ss.length?ss.map(s=>'<article class="panel instrument"><div class="photo">≋</div><div class="instrumentbody">'+badge('string',s)+'<h2>'+esc(s.marca)+'</h2>'+(tracked(s)?'<span class="stock '+(s.stock?'':'out')+'">'+stockNote(s)+'</span>':'')+duration('string',s.id)+'<p class="muted">'+(n=>n+(n===1?' cambio associato':' cambi associati'))(state.cambi.filter(c=>isChange(c)&&c.stringId===s.id).length)+esc(addedLabel(s))+'</p>'+stringRating(s)+'<div class="guitar-actions string-actions"><button type="button" class="iconbtn" data-action="rate-string" data-id="'+esc(s.id)+'" aria-label="'+(s.valutazione?'Modifica la valutazione di ':'Valuta ')+esc(s.marca)+'">'+(s.valutazione?'Modifica voto':'Valuta')+'</button><button type="button" class="iconbtn" data-action="compare-string" data-id="'+esc(s.id)+'" aria-label="Confronta '+esc(s.marca)+'">Confronta</button><button class="iconbtn" data-action="edit-string" data-id="'+esc(s.id)+'">Modifica</button><button class="iconbtn" data-action="delete-string" data-id="'+esc(s.id)+'">Elimina</button></div></div></article>').join(''):empty(q||$('stringKindFilter').value?'Nessun risultato.':'Nessuna muta registrata.');mountPhotos('stringCards',ss,'.photo','≋');updateReadOnly()}
+const titles={home:['Panoramica','Tieni sotto controllo le tue chitarre.'],guitars:['Le tue chitarre','Organizza il tuo archivio di strumenti.'],strings:['Le tue corde','Registra e valuta le mute che utilizzi.'],changes:['Cambi corde','Registra cambi corde e manutenzioni, anche separatamente.'],settings:['Impostazioni','Personalizza StringLab e gestisci il tuo archivio.']};
+function go(p){if(!titles[p])return;page=p;$('syncAlert').hidden=!!blocked||!cloudConflict||!cloudConnected||!cloudReady||p==='settings';document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>{x.classList.toggle('active',x.dataset.page===p);if(x.dataset.page===p)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$('pageTitle').textContent=titles[p][0];$('pageSubtitle').textContent=titles[p][1];window.scrollTo(0,0);if(p==='guitars')syncGuitarLayouts()}
+const field=(label,content)=>'<label class="field">'+label+content+'</label>';
+function input(name,value,type='text',extra=''){return '<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+extra+'>'}
+function openEditor(type,id){let items=type==='guitar'?state.chitarre:type==='string'?state.corde:state.cambi;let item=items.find(x=>x.id===id)||null;edit={type,id:item?.id||null};newPhoto=null;photoRemoved=false;photoPending=false;photoRequest++;$('saveEditor').disabled=false;$('editorNotice').hidden=true;$('editorNotice').textContent='';$('editorTitle').textContent=(item?'Modifica ':'Registra ')+({guitar:'chitarra',string:'muta di corde',change:'intervento'}[type]);let html='';
+if(type==='guitar'||type==='string'){html+=type==='guitar'?field('Nome o modello',input('modello',item?.modello,'text','required maxlength="100"'))+field('Anno di produzione',input('anno',item?.anno,'number','min="1800" max="2200"'))+field('Descrizione e note','<textarea name="note">'+esc(item?.note)+'</textarea>'):field('Marca e scalatura',input('marca',item?.marca,'text','required maxlength="150" placeholder="Es. D’Addario EXL125 9-46"'));html+=field(type==='guitar'?'Tipo di chitarra':'Categoria corde',kindSelect(type,item?.categoria||''));if(type==='string')html+=field('Mute disponibili (facoltativo)',input('stock',tracked(item)?item.stock:'','number','min="0" max="999999" step="1" inputmode="numeric" placeholder="Vuoto per disattivare le scorte"'));html+=field('URL fotografia',input('foto',item?.foto?.startsWith('http')?item.foto:'','url','placeholder="https://…"'))+field('Oppure carica una foto (massimo 1,5 MB)','<input name="file" type="file" accept="image/*,.heic,.heif">')+'<div class="photo-edit" id="photoWrap" hidden><img id="photoPreview" class="photoPreview" alt="Anteprima della foto"><button type="button" id="photoTrash" class="photo-trash" title="Elimina foto" aria-label="Elimina foto"><span aria-hidden="true">🗑</span></button><span id="photoProblem" class="photo-problem" hidden>Immagine non visualizzabile</span></div><p class="notice" id="photoHelp">JPEG, PNG e altri formati leggibili dal browser. Le foto vengono ottimizzate automaticamente.</p>'}
+else{
+ if(!item&&!state.chitarre.length){notify('Aggiungi prima una chitarra.');go('guitars');return}
+ html=serviceForm(item)
+}
+$('fields').innerHTML=html;if(type==='change')wireService(item);if(type!=='change'){let preview=$('photoPreview'),wrap=$('photoWrap'),file=$('editForm').elements.file,url=$('editForm').elements.foto,help=$('photoHelp');
+function show(v){wrap.hidden=!v;preview.hidden=!v;$('photoProblem').hidden=true;if(v)preview.src=v;else preview.removeAttribute('src')}
+preview.addEventListener('error',()=>{if(!wrap.hidden){preview.hidden=true;$('photoProblem').hidden=false;help.textContent='La foto non è visualizzabile: verifica il link diretto o carica un file.'}});
+preview.addEventListener('load',()=>{preview.hidden=false;$('photoProblem').hidden=true});
+show(item?.foto||'');
+$('photoTrash').addEventListener('click',()=>{photoRequest++;photoPending=false;photoRemoved=true;newPhoto=null;file.value='';url.value='';$('saveEditor').disabled=false;show('');help.textContent='Foto rimossa. Salva per confermare la modifica.'});
+file.addEventListener('change',async()=>{let f=file.files&&file.files[0];if(!f)return;let token=++photoRequest;newPhoto=null;photoPending=false;$('saveEditor').disabled=false;if(f.size>MAX_PHOTO_BYTES||!f.size){file.value='';show(photoRemoved?'':safePhoto(url.value)||item?.foto||'');let msg=f.size?'La foto supera 1,5 MB. Scegli un file più piccolo.':'Il file è vuoto. Scegli un’altra foto.';help.textContent=msg;notify(msg);return}photoPending=true;$('saveEditor').disabled=true;help.textContent='Caricamento e ottimizzazione in corso…';try{let photoData=await optimizePhoto(f);if(token!==photoRequest)return;newPhoto=photoData;photoRemoved=false;url.value='';show(newPhoto);help.textContent='Foto pronta · '+Math.ceil((newPhoto.length-23)*.75/1024)+' KB dopo ottimizzazione.'}catch(err){if(token!==photoRequest)return;file.value='';help.textContent=err.message;notify(err.message);show(photoRemoved?'':safePhoto(url.value)||item?.foto||'')}finally{if(token===photoRequest){photoPending=false;$('saveEditor').disabled=false}}});
+url.addEventListener('input',()=>{photoRequest++;photoPending=false;newPhoto=null;file.value='';$('saveEditor').disabled=false;let value=safePhoto(url.value.trim());if(value){photoRemoved=false;show(value);help.textContent='Verifica che il link punti direttamente a un’immagine.'}else if(!url.value.trim()){if(item?.foto?.startsWith('http'))photoRemoved=true;show(photoRemoved?'':item?.foto||'')}});
+}$('editor').showModal();markForm($('editor'))}
+function optimizePhoto(file){return new Promise((resolve,reject)=>{let objectURL;try{objectURL=URL.createObjectURL(file)}catch(e){reject(Error('Impossibile leggere il file.'));return}let im=new Image();let done=false;const finish=(error,result)=>{if(done)return;done=true;URL.revokeObjectURL(objectURL);error?reject(error):resolve(result)};
+im.onerror=()=>finish(Error('Formato non leggibile in Safari. Esporta la foto in JPEG o PNG.'));
+im.onload=()=>{try{let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw Error('Immagine non valida.');let scale=Math.min(1,1100/Math.max(w,h)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));let ctx=canvas.getContext('2d');if(!ctx)throw Error('Impossibile elaborare l’immagine.');ctx.fillStyle='#25211d';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);let result=canvas.toDataURL('image/jpeg',.84);for(let q=.76;result.length>270000&&q>=.38;q-=.08)result=canvas.toDataURL('image/jpeg',q);if(result.length>270000){let c=document.createElement('canvas');c.width=Math.max(1,Math.round(canvas.width*.72));c.height=Math.max(1,Math.round(canvas.height*.72));c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);result=c.toDataURL('image/jpeg',.65)}if(!safePhoto(result))throw Error('Impossibile convertire la fotografia.');finish(null,result)}catch(e){finish(Error(e.message||'Errore durante l’ottimizzazione.'))}};im.src=objectURL})}
+$('editForm').addEventListener('submit',async e=>{e.preventDefault();let fd=new FormData(e.target),get=k=>String(fd.get(k)||'').trim(),{type,id}=edit;let ok=false;if(type==='guitar'||type==='string'){let key=type==='guitar'?'chitarre':'corde',old=state[key].find(x=>x.id===id),name=get(type==='guitar'?'modello':'marca');if(!name){notify('Inserisci un nome.');return}
+if(get('foto')&&!/^https:\/\//i.test(get('foto'))&&get('foto')!==old?.foto){notify('Usa un link HTTPS per la fotografia oppure carica un file.');return}let file=e.target.elements.file.files[0];if(photoPending||(file&&!newPhoto)){notify('Attendi il caricamento della foto.');return}let f=photoRemoved?'':newPhoto||safePhoto(get('foto'))||old?.foto||'';let added=old?createdAt(old):new Date().toISOString();let record=type==='guitar'?{id:id||uid(),modello:name,anno:get('anno'),note:get('note'),foto:f,createdAt:added,...techExtras({...old,categoria:get('categoria')}),...guitarLog(old)}:{id:id||uid(),marca:name,foto:f,createdAt:added,...categoryData('string',get('categoria')),...(get('stock')!==''?{stock:Number(get('stock'))}:{}),...ratingExtras(old)};ok=commit(s=>{if(type==='string'&&tracked(old)&&!tracked(record))for(const c of s.cambi)if(c.stringId===id)delete c.taken;let i=s[key].findIndex(x=>x.id===id);if(i<0)s[key].push(record);else s[key][i]=record})}else{ok=await saveService(id,get)}if(ok){$('editor').close();notify('Registrazione salvata.')}});
+// Confirm within the current dialog. The form remains mounted, including unsaved edits.
+let deciding=false;
+const archiveCounts=s=>s.chitarre.length+' chitarre · '+s.corde.length+' mute · '+s.cambi.length+' registrazioni';
+const isEmptyArchive=s=>!s.chitarre.length&&!s.corde.length&&!s.cambi.length;
+const repairNotice=()=>damaged?'La copia locale è illeggibile. Prima di sostituirla, conserva il file originale.\n':'';
+function ask({title,action,subject=[],message='',danger=false,erase=false,menu=false,editor=false,detail=false,icon='question'}){
+ const d=$(detail?'detailsDialog':editor?'editor':'changeActions'),body=$(detail?'detailContent':editor?'editForm':'actionList'),panel=$('decision');
+ if(deciding||detail!==$('detailsDialog').open||editor!==$('editor').open||menu!==$('changeActions').open)return Promise.resolve(false);
+ const raw=diskRaw,gen=cloudGeneration,rev=cloudRemote?.rev,hash=cloudRemote?.hash;
+ const focus=document.activeElement,scroll=d.scrollTop,previousLabel=d.getAttribute('aria-labelledby'),previousDescription=d.getAttribute('aria-describedby');
+ const cancel=$('decisionCancel'),apply=$('decisionApply'),word=$('decisionWord');
+ const glyphs={trash:'M3 6h18 M9 6V3h6v3 M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14 M10 10v7 M14 10v7',reset:'M4 5v6h6 M4 11a8 8 0 1 1 2 7',question:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14 M12 17h.01'};
+ deciding=true;
+ panel.style.minHeight=menu?Math.ceil(body.getBoundingClientRect().height)+'px':'';
+ $('decisionGlyph').setAttribute('d',glyphs[erase?'trash':icon]);
+ panel.dataset.danger=String(danger||erase);
+ $('decisionTitle').textContent=title;
+ $('decisionText').textContent=message;
+ $('decisionSubject').replaceChildren(...subject.filter(Boolean).map(text=>{const row=document.createElement('div');row.textContent=text;return row}));
+ $('decisionGate').hidden=!erase;word.value='';word.disabled=!erase;
+ apply.textContent=action;apply.disabled=erase;
+ d.append(panel);body.hidden=true;panel.hidden=false;
+ d.setAttribute('aria-labelledby','decisionTitle');d.setAttribute('aria-describedby','decisionDetails');
+ return new Promise(resolve=>{
+  function finish(ok){
+   if(ok&&erase&&word.value!=='ELIMINA')return;
+   const stale=ok&&(raw!==diskRaw||gen!==cloudGeneration||rev!==cloudRemote?.rev||hash!==cloudRemote?.hash||!currentDisk());
+   d.removeEventListener('cancel',onCancel);d.removeEventListener('close',onClose);
+   word.oninput=cancel.onclick=apply.onclick=null;
+   const back=editor||detail||(menu&&!ok);
+   if(!back&&d.open)d.close();
+   panel.hidden=true;body.hidden=false;word.value='';word.disabled=true;apply.disabled=true;
+   for(const [key,value] of [['aria-labelledby',previousLabel],['aria-describedby',previousDescription]])if(value===null)d.removeAttribute(key);else d.setAttribute(key,value);
+   if(editor||detail)$('changeActions').append(panel);
+   if(back&&d.open){d.scrollTop=scroll;(menu?$('deleteChange'):focus)?.focus({preventScroll:true})}
+   deciding=false;
+   if(stale)notify('L’archivio è cambiato. Controlla i dati e riprova.');
+   resolve(ok&&!stale)
+  }
+  function onCancel(e){e.preventDefault();finish(false)}
+  function onClose(){if(!d.open)finish(false)}
+  d.addEventListener('cancel',onCancel);d.addEventListener('close',onClose);
+  cancel.onclick=()=>finish(false);apply.onclick=()=>finish(true);
+  word.oninput=()=>{apply.disabled=word.value!=='ELIMINA'};
+  if(!d.open)d.showModal();
+  d.scrollTop=0;cancel.focus({preventScroll:true})
+ })
+}
+async function remove(type,id){
+ const key=type==='guitar'?'chitarre':type==='string'?'corde':'cambi',item=state[key].find(x=>x.id===id);
+ if(!item||blocked||damaged)return;
+ const entry=type==='change',instrument=type==='guitar';
+ const title=entry?'Eliminare questa registrazione?':instrument?'Eliminare la chitarra?':'Eliminare la muta?';
+ const subject=entry?[gname(item),isChange(item)?sname(item):'',recordName(item)+' · '+fmt(item.data),isService(item)?item.intervento:'']:[instrument?item.modello:item.marca,types[type][item.categoria]];
+ const message=entry?(isChange(item)&&isService(item)?'Il cambio e la manutenzione verranno rimossi insieme.':'La voce verrà rimossa dallo storico.'):(!instrument?(state.chitarre.some(g=>g.preferita===id)?'La muta verrà rimossa anche dalle preferite. ':'')+(item.valutazione?'Verrà eliminata anche la sua valutazione. ':''):'')+'I cambi e le manutenzioni già registrati resteranno nello storico.';
+ if(!await ask({title,subject,message:message+(entry&&item.taken&&tracked(string(item))?' Una muta tornerà nelle scorte.':''),menu:entry,action:'Elimina',danger:true,icon:'trash'}))return;
+ if(commit(s=>{if(entry)returnSet(s,item);s[key]=s[key].filter(x=>x.id!==id)}))notify(entry?'Registrazione eliminata.':instrument?'Chitarra eliminata.':'Muta eliminata.')
+}
+
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.move){reorder(b);return}if(b.hasAttribute('data-close-detail')){leaveForm($('detailsDialog'));return}if(b.dataset.logFilter){chooseFilter(b.dataset.logFilter);return}if(b.dataset.action==='more-change'){changeMenu(b.dataset.id);return}if(b.dataset.action==='technical-guitar'){showTechnical(b.dataset.id);return}if(b.dataset.action==='rate-string'){showRating(b.dataset.id);return}if(b.dataset.action==='download-backup'||b.dataset.action==='restore-backup'){historyRead(b.dataset.id,b.dataset.action.split('-')[0]);return}if(b.hasAttribute('data-tech-toggle')){toggleGuitarTechnical(b);return}if(b.hasAttribute('data-note-toggle')){toggleGuitarDescription(b);return}if(b.dataset.picker){updatePicker(b.dataset.picker,b.dataset.value);return}if(b.dataset.page)go(b.dataset.page);if(b.dataset.go)go(b.dataset.go);if(b.hasAttribute('data-close')){leaveForm($('editor'));return}let a=b.dataset.action;if(!a)return;let [verb,type]=a.split('-');if(verb==='new'||verb==='edit')openEditor(type,b.dataset.id);if(verb==='delete')remove(type,b.dataset.id);});
+for(const [id,key] of [['appearanceTheme','theme'],['appearanceAccent','accent'],['appearanceSize','cardSize']])$(id).addEventListener('change',()=>{let value=$(id).value;commit(s=>{delete s.settings[key];Object.assign(s.settings,appearanceExtras({[key]:value}))})});$('appearanceReset').onclick=async()=>{
+ if(await ask({title:'Ripristinare la grafica?',message:'Tornerai al tema scuro, al colore arancione e alle schede di dimensione normale.',action:'Ripristina',icon:'reset'})){
+  if(commit(s=>{for(const k of Object.keys(APPEARANCE))delete s.settings[k]}))notify('Grafica originale ripristinata.')
+ }
+};
+for(let key of ['guitarSort','stringSort'])$(key).addEventListener('change',()=>{let value=$(key).value;if(SORT_MODES.includes(value)||(key==='guitarSort'&&value==='manual'))commit(s=>s.settings[key]=value)});
+$('maintenanceHome').addEventListener('change',renderServiceList);$('openHistory').onclick=openHistory;$('guitarSearch').addEventListener('input',renderGuitars);window.addEventListener('resize',syncGuitarLayouts);$('stringSearch').addEventListener('input',renderStrings);$('changeSearch').addEventListener('input',renderChanges);$('changeFilter').addEventListener('change',renderChanges);
+function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('exportBackup').onclick=()=>{if(damaged)return;let n=storageCopy(state);n.metadata={...state.metadata};n.metadata.dataBackup=new Date().toISOString();download(new Blob([JSON.stringify(n,null,2)],{type:'application/json'}),'backup-totale-'+today()+'.json');if(!blocked&&save({...state,metadata:n.metadata},true)){render();notify('Download del backup avviato.')}};
+$('importBackup').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let base=diskRaw,gen=cloudGeneration,rev=cloudRemote?.rev;
+if(f.size>32*1024*1024)throw Error('Il file supera 32 MiB.');
+const n=normalized(JSON.parse(await f.text()));
+if(base!==diskRaw||gen!==cloudGeneration||rev!==cloudRemote?.rev||cloudBusy||historyBusy||cloudConflict)throw Error('Archivio cambiato, in conflitto o in aggiornamento. Riprova dopo la sincronizzazione.');
+const external=[...n.chitarre,...n.corde,...n.cambi].some(x=>[x.foto,x.fotoChitarra,x.fotoCorda].some(v=>/^https?:/i.test(v||'')));
+const erase=isEmptyArchive(n)&&!isEmptyArchive(state);
+if(!await ask({title:erase?'Importare un archivio vuoto?':'Importare il backup?',subject:[f.name,archiveCounts(n)],message:repairNotice()+(external?'Le foto esterne comunicano il tuo indirizzo IP ai siti che le ospitano. Importa solo file fidati.\n':'')+'Il backup sostituirà i dati e le preferenze di questo dispositivo. Se il cloud è collegato, la modifica verrà sincronizzata.',action:'Importa',danger:true,erase,icon:'reset'}))return;
+if(base!==diskRaw||gen!==cloudGeneration||rev!==cloudRemote?.rev||cloudBusy||historyBusy||cloudConflict)throw Error('Archivio in aggiornamento. Riprova dopo la sincronizzazione.');
+n.metadata.dataBackup=n.metadata.dataBackup||new Date().toISOString();if(save(n,false,damaged)){render();notify('Backup importato.')}}catch(err){notify('Importazione non riuscita: '+err.message)}};
+$('clearData').onclick=async()=>{
+ if(!await ask({title:'Eliminare tutti i dati?',subject:['Archivio di questo dispositivo',archiveCounts(state)],message:'Verranno rimossi tutti i dati e le preferenze locali. Esporta prima un backup JSON. Se usi il cloud, i backup giornalieri resteranno disponibili e dovrai scegliere quale copia usare.',action:'Elimina tutto',erase:true}))return;
+ if(save(blank())){render();notify('Archivio locale svuotato. Controlla la sincronizzazione in Impostazioni.')}
+};
+function updateLegend(){let w=Number($('warnDays').value),l=Number($('lateDays').value);let valid=Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w;$('legendGreen').textContent=valid?'0–'+w+' giorni':'—';$('legendYellow').textContent=valid?(w+1)+'–'+l+' giorni':'—';$('legendRed').textContent=valid?'Oltre '+l+' giorni':'—'}
+$('warnDays').addEventListener('input',updateLegend);$('lateDays').addEventListener('input',updateLegend);
+$('saveThreshold').onclick=()=>{let w=Number($('warnDays').value),l=Number($('lateDays').value),c=$('showClock').checked;if(!Number.isInteger(w)||!Number.isInteger(l)||w<1||l<=w){notify('Inserisci soglie valide: la seconda deve essere maggiore della prima.');return}if(commit(s=>s.settings={...s.settings,warn:w,late:l,clock:c}))notify('Impostazioni salvate.')};
+$('resetSettings').onclick=async()=>{
+ if(await ask({title:'Ripristinare le impostazioni?',message:'Soglie, orologio, ordinamento e grafica torneranno ai valori iniziali. Chitarre, mute e cronologia resteranno in archivio.',action:'Ripristina',icon:'reset'})){
+  if(commit(s=>s.settings=blank().settings))notify('Preferenze ripristinate.')
+ }
+};
+// Vector PDF in WinAnsi. All streams are ASCII with escaped non-ASCII bytes.
+function pdfBytes(){
+ const data=stringChartData(),pages=[];
+ const bytes=t=>Array.from(String(t).normalize('NFC'),ch=>{
+  const n=ch.codePointAt(0),win={'’':146,'‘':145,'“':147,'”':148,'–':150,'—':151,'…':133,'€':128,'•':149};
+  if(n>=32&&n<=126)return '()\\'.includes(ch)?'\\'+ch:ch;
+  if(n<32)return ' ';
+  const b=win[ch]||(n>=160&&n<=255?n:63);
+  return '\\'+b.toString(8).padStart(3,'0')
+ }).join('');
+ const wrap=(t,limit)=>{
+  const lines=[];let line='',size=0;
+  const weight=c=>/[WM@%]/.test(c)?1:/[A-ZÀ-Þ]/.test(c)?.8:/[il.,' ]/.test(c)?.34:/[a-z0-9]/.test(c)?.63:1;
+  for(const word of String(t).trim().split(/\s+/)){
+   const width=Array.from(word).reduce((a,c)=>a+weight(c),0);
+   if(line&&size+.34+width>limit){lines.push(line);line='';size=0}
+   if(line){line+=' ';size+=.34}
+   for(const c of word){if(size+weight(c)>limit){lines.push(line);line='';size=0}line+=c;size+=weight(c)}
+  }return [...lines,line]
+ };
+ const rows=data.guitars.flatMap(g=>g.sets.map(s=>({g:wrap(g.name,19),s:wrap(s.name,23),n:s.rows.length,total:g.rows.length})));
+ let stream='',y=0;
+ const ink='.14 .12 .11',muted='.32 .30 .28';
+ const text=(x,y,t,size=11,font=1,color=ink)=>{stream+=color+' rg BT /F'+font+' '+size+' Tf '+x+' '+y+' Td ('+bytes(t)+') Tj ET\n'};
+ const rect=(x,y,w,h,color)=>{stream+=color+' rg '+x+' '+y+' '+w+' '+h+' re f\n'};
+ const header=()=>{
+  stream='';text(36,790,'StringLab',15,2);text(490,790,'Pagina '+(pages.length+1),10,1,muted);
+  text(36,750,'Mute utilizzate per chitarra',24,2);
+  text(36,725,dateCaption()+'   |   '+data.rows.length+(data.rows.length===1?' cambio':' cambi')+(($('changeFilter').value||$('changeSearch').value.trim())?'   |   Filtri attivi':''),11,1,muted);
+  rect(36,674,523,29,'.95 .93 .90');text(43,684,'Chitarra',10,2);text(236,684,'Muta',10,2);text(464,684,'Utilizzo',10,2);y=654
+ };
+ header();
+ for(const row of rows){
+  let from=0,len=Math.max(row.g.length,row.s.length);
+  while(from<len){
+   if(y<60||(y-13*(len-from-1)<54&&len-from<=46)){pages.push(stream);header()}
+   const n=Math.min(len-from,Math.floor((y-54)/13)+1);
+   for(let j=0;j<n;j++){
+    if(row.g[from+j])text(43,y-j*13,row.g[from+j],9.5,2);
+    if(row.s[from+j])text(236,y-j*13,row.s[from+j],9.5)
+   }
+   if(!from){text(464,y,row.n+' su '+row.total,10,2);rect(464,y-10,81,5,'.91 .88 .85');rect(464,y-10,(81*row.n/row.total).toFixed(2),5,'.88 .44 .12')}
+   from+=n;y-=Math.max(20,13*n);rect(36,y,523,.6,'.86 .83 .8');y-=19
+  }
+ }
+ pages.push(stream);
+ let objects=['<< /Type /Catalog /Pages 2 0 R >>','',...['Helvetica','Helvetica-Bold'].map(f=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>')],kids=[];
+ for(const content of pages){
+  let p=objects.length+1;kids.push(p+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(p+1)+' 0 R >>','<< /Length '+content.length+' >>\nstream\n'+content+'endstream')
+ }
+ objects[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+ let pdf='%PDF-1.4\n',offset=[0];objects.forEach((obj,i)=>{offset.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'});
+ let pos=pdf.length;pdf+='xref\n0 '+offset.length+'\n0000000000 65535 f \n'+offset.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+pos+'\n%%EOF\n';return pdf
+}
+$('exportPDF').onclick=()=>{download(new Blob([pdfBytes()],{type:'application/pdf'}),'grafico_chitarre.pdf');notify('Grafico PDF esportato.')};
+function clock(){$('clock').textContent=new Date().toLocaleString('it-IT',{dateStyle:'full',timeStyle:'short'})}clock();setInterval(clock,30000);filterSetup();installPeriod();render();
+// StringLab Cloud (Realtime Database) — private per-account archive, never overwrite a divergent copy silently.
+const CLOUD_CFG='stringlab.rtdb.config.v1', CLOUD_META=SYNC_KEY, CLOUD_SDK='13.5.1', CLOUD_MAX=8000000;
+const CLOUD_DEFAULT={"apiKey":"AIzaSyAclEzCBrlLjDF07_FzVZhywQQucVlj-RI","authDomain":"stringlab-31ad8.firebaseapp.com","databaseURL":"https://stringlab-31ad8-default-rtdb.europe-west1.firebasedatabase.app","projectId":"stringlab-31ad8","storageBucket":"stringlab-31ad8.firebasestorage.app","messagingSenderId":"298814493863","appId":"1:298814493863:web:781462c1567e353b223782","measurementId":"G-5LM9C4FHD9"};
+let cloudConfig=null,cloudMeta={owner:'',rev:'',hash:'',lastSync:null};
+let cloudApi=null,cloudUser=null,cloudRef=null,cloudRemote=null,cloudReady=false,cloudConnected=false,cloudBusy=false,cloudStarting=false,cloudProblem='',cloudConflict=false,cloudTimer,cloudGeneration=0,cloudUnsub=[],cloudConfigOpen=false;
+function cloudLocal(key,fallback){try{let x=localStorage.getItem(key);return x?JSON.parse(x):fallback}catch(e){return fallback}}
+function cloudParseConfig(raw){
+ let source=String(raw||'').trim(),obj;try{obj=JSON.parse(source)}catch(e){obj={};for(const k of ['apiKey','authDomain','databaseURL','projectId','appId','storageBucket','messagingSenderId','measurementId']){let m=source.match(new RegExp('(?:^|[\\s,{])["\\\']?'+k+'["\\\']?\\s*:\\s*["\\\']([^"\\\']+)["\\\']','m'));if(m)obj[k]=m[1]}}
+ let c={};for(const k of ['apiKey','authDomain','databaseURL','projectId','appId','storageBucket','messagingSenderId','measurementId'])if(typeof obj?.[k]==='string'&&obj[k].trim())c[k]=obj[k].trim();
+ if(!c.apiKey||!c.authDomain||!c.databaseURL||!c.projectId||!c.appId)throw Error('Configurazione incompleta: occorrono apiKey, authDomain, databaseURL, projectId e appId.');
+ if(!/^[a-z0-9][a-z0-9-]{2,62}$/.test(c.projectId)||!/^[-a-z0-9.]+\.firebaseapp\.com$/i.test(c.authDomain)||!/^https:\/\/[a-z0-9-]+(?:\.firebaseio\.com|\.(?:europe-west1|asia-southeast1)\.firebasedatabase\.app)\/?$/i.test(c.databaseURL))throw Error('Controlla il dominio e il databaseURL ufficiali di Firebase.');
+ c.databaseURL=c.databaseURL.replace(/\/$/,'');return c
+}
+function cloudPayload(s=state){let a=storageCopy(s);return JSON.stringify({chitarre:a.chitarre,corde:a.corde,cambi:a.cambi,settings:{...blank().settings,warn:a.settings.warn,late:a.settings.late,recent:a.settings.recent,clock:a.settings.clock,guitarSort:a.settings.guitarSort,stringSort:a.settings.stringSort,...appearanceExtras(a.settings)},...(a.tunings?.length?{tunings:a.tunings}:{})})}
+function cloudHash(s){let a=2166136261,b=5381;for(let i=0;i<s.length;i++){let c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return s.length+'-'+(a>>>0).toString(16)+'-'+(b>>>0).toString(16)}
+function cloudOwner(){return cloudUser&&cloudConfig?cloudConfig.databaseURL+'/'+cloudUser.uid:''}
+function cloudBound(){return !!cloudMeta.owner&&cloudMeta.owner===cloudOwner()}
+// Successful edits always replace state. Cache only the small hash.
+const archiveHashes=new WeakMap();
+function currentHash(){
+ if(!archiveHashes.has(state))archiveHashes.set(state,cloudHash(cloudPayload()));
+ return archiveHashes.get(state)
+}
+function cloudDirty(){return cloudBound()&&currentHash()!==cloudMeta.hash}
+function cloudHasData(s=state){return !!(s.chitarre.length||s.corde.length||s.cambi.length)}
+function cloudRead(raw){
+ if(raw===null)return null;
+ if(!raw||![1,2].includes(raw.schema)||typeof raw.rev!=='string'||!raw.rev||raw.rev.length>100||typeof raw.payload!=='string'||raw.payload.length>CLOUD_MAX)throw Error('Dati cloud non riconosciuti. Nessun archivio locale è stato modificato.');
+ let parsed=JSON.parse(raw.payload);
+ if(!parsed||!['chitarre','corde','cambi'].every(k=>Array.isArray(parsed[k])&&parsed[k].every(v=>v&&String(v.id??'').trim())))throw Error('Archivio cloud non valido.');
+ let next=normalized(parsed);return {schema:raw.schema,rev:raw.rev,archive:next,payload:cloudPayload(next),hash:cloudHash(cloudPayload(next))}
+}
+function cloudSetBase(rev,hash){
+ if(!currentDisk()||damaged)return false;
+ try{
+  const next={owner:cloudOwner(),rev,hash,lastSync:new Date().toISOString()},raw=JSON.stringify(next);
+  localStorage.setItem(CLOUD_META,raw);diskMeta=raw;cloudMeta=next;return true
+ }catch{cloudProblem='Impossibile salvare lo stato di sincronizzazione. Esporta un backup e verifica lo spazio disponibile.';return false}
+}
+function aligned(){
+ return !!(writer&&!blocked&&!damaged&&cloudBound()&&cloudConnected&&cloudReady&&!cloudBusy&&!cloudProblem&&!cloudConflict&&cloudRemote&&cloudRemote.rev===cloudMeta.rev&&cloudRemote.hash===cloudMeta.hash&&!cloudDirty())
+}
+function cloudError(e){const code=String(e?.code||'').toLowerCase();if(code.includes('permission')||code.includes('denied'))return 'Accesso negato: verifica UID e regole del database Firebase.';if(code.includes('invalid-credential')||code.includes('wrong-password')||code.includes('user-not-found')||code.includes('invalid-login'))return 'Email o password non corretti.';if(code.includes('operation-not-allowed'))return 'Abilita Email/Password in Authentication.';return String(e?.message||e||'Problema di connessione.').slice(0,350)}
+function cloudRender(){
+ $('syncAlert').hidden=!!blocked||!cloudConflict||!cloudConnected||!cloudReady||page==='settings';
+ if(blocked){stopStorage(blocked);return}
+ let configured=!!cloudConfig,linked=cloudBound(),dirty=cloudDirty(),mode='';
+ if(cloudProblem)mode=cloudProblem;else if(cloudStarting)mode='Caricamento Firebase…';else if(!configured)mode='Non configurato · archivio locale';else if(!cloudUser)mode='Accedi per sincronizzare';else if(!cloudConnected)mode='Offline · dati conservati nel dispositivo';else if(!cloudReady)mode='Controllo dell’archivio cloud…';else if(cloudBusy)mode='Sincronizzazione in corso…';else if(cloudConflict)mode='Conflitto: entrambe le versioni sono conservate. Scegli quale usare.';else if(!linked)mode='Scegli quale archivio usare per il primo collegamento.';else if(dirty)mode='Modifiche da sincronizzare';else if(!aligned())mode='Verifica delle modifiche cloud in corso…';else mode='Sincronizzato';
+ $('cloudStatus').textContent=mode;$('cloudStatus').className='cloud-status '+(cloudProblem||cloudConflict?'cloud-bad':aligned()?'cloud-good':'');
+ $('cloudConfigBox').hidden=configured&&!cloudConfigOpen;$('cloudEditConfig').hidden=!configured;
+ $('cloudLoginBox').hidden=!configured||!!cloudUser;$('cloudAccountBox').hidden=!cloudUser;
+ $('cloudChoice').hidden=!(cloudUser&&cloudReady&&cloudConnected&&(!linked||cloudConflict));
+ $('cloudChoiceHint').textContent=cloudRemote?'Il cloud contiene '+cloudRemote.archive.chitarre.length+' chitarre, '+cloudRemote.archive.corde.length+' mute e '+cloudRemote.archive.cambi.length+' registrazioni. Conserva un backup prima di sostituire una delle copie.':'Il cloud non contiene ancora un archivio. Carica i dati da questo dispositivo.';
+ $('cloudUseRemote').hidden=!cloudRemote;$('cloudUseRemote').disabled=cloudBusy||!cloudConnected;$('cloudUseLocal').disabled=damaged||cloudBusy||!cloudConnected;
+ $('cloudDownload').hidden=!cloudRemote;$('cloudDownload').disabled=cloudBusy;
+ $('cloudUseLocal').textContent=cloudRemote?'Usa archivio di questo dispositivo':'Carica archivio locale';
+ $('cloudIdentity').textContent=cloudUser?.email||'—';$('cloudLastSync').textContent=cloudMeta.lastSync&&linked?new Date(cloudMeta.lastSync).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):'Mai';
+ $('cloudSyncNow').disabled=cloudBusy||!cloudConnected||!cloudReady;$('cloudSignOut').disabled=cloudBusy;$('cloudSaveConfig').disabled=cloudBusy||cloudStarting;
+ $('cloudSide').textContent=linked?(cloudConflict?'● Cloud · conflitto':cloudConnected?(!aligned()?'● Cloud · in attesa':'● Cloud connesso'):'● Cloud · offline'):'● Archivio locale';
+ $('cloudSideDetail').textContent=linked?'Le modifiche vengono sincronizzate quando online.':'I dati restano nel browser.';historyRender();historyMaybeBackup();
+}
+function cloudSchedule(){clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudReconcile,450)}
+function cloudLocalSaved(){if(cloudConfig){cloudRender();cloudSchedule()}}
+function cloudApplyRemote(remote,repair=false){
+ if(!remote)return false;
+ let data={...remote.archive,metadata:{...state.metadata}};
+ if(!save(data,true,repair)){if(damaged||blocked)return false;throw Error('Salvataggio locale non riuscito. I dati cloud sono intatti. Verifica lo spazio disponibile.')}
+ cloudSetBase(remote.rev,currentHash());cloudConflict=false;render();return true
+}
+function cloudReconcile(){
+ if(!currentDisk()||damaged){cloudRender();return}
+ if(!cloudConnected||!cloudReady||!cloudUser||cloudBusy){cloudRender();return}
+ if(cloudProblem){cloudRender();return}
+ if(!cloudBound()){cloudConflict=false;cloudRender();return}
+ let hash=currentHash(),dirty=hash!==cloudMeta.hash,remote=cloudRemote;
+ if(remote&&hash===remote.hash){if(remote.rev!==cloudMeta.rev||dirty)cloudSetBase(remote.rev,hash);cloudConflict=false;cloudRender();return}
+ if(!remote||(!cloudHasData()&&cloudHasData(remote.archive)&&dirty)||(remote.rev===cloudMeta.rev&&remote.hash!==cloudMeta.hash)||(!cloudHasData(remote.archive)&&cloudHasData()&&!dirty)){cloudConflict=true;cloudRender();return}
+ if(remote.rev!==cloudMeta.rev){
+   if(dirty){cloudConflict=true;cloudRender();return}
+   // Do not change data under an open editing dialog. Closing or saving it triggers reconciliation.
+   if($('editor').open||$('detailsDialog').open||$('changeActions').open){cloudRender();return}
+   try{cloudApplyRemote(remote)}catch(e){cloudProblem=cloudError(e)}cloudRender();return
+ }
+ cloudConflict=false;if(dirty){cloudWrite(remote.rev);return}cloudRender()
+}
+async function cloudWrite(expected){
+ if(!currentDisk()||damaged)return;
+ if(!cloudUser||!cloudRef||!cloudConnected||cloudBusy||!cloudReady)return;
+ let expectedHash=cloudRemote?.hash,generation=cloudGeneration,sent=cloudPayload(),hash=cloudHash(sent),rev=uid(),ref=cloudRef;archiveHashes.set(state,hash);
+ if(new TextEncoder().encode(sent).length>CLOUD_MAX){cloudProblem='Archivio troppo grande per la sincronizzazione. Esporta il backup e riduci le foto.';cloudRender();return}
+ cloudBusy=true;cloudConflict=false;cloudProblem='';cloudRender();
+ try{
+   let db=cloudApi.dbm, result=await db.runTransaction(ref,current=>{
+     if(!currentDisk()||generation!==cloudGeneration||(current?.rev||null)!==expected)return undefined;
+     if(expected===null?current!==null:cloudRead(current)?.hash!==expectedHash)return undefined;
+     return {schema:2,rev,payload:sent,updatedAt:db.serverTimestamp()}
+   },{applyLocally:false});
+   if(generation!==cloudGeneration)return;
+   let remote=cloudRead(result.snapshot.val());
+   if(result.committed){
+     cloudSetBase(rev,hash);
+     // The listener may have observed a newer remote revision while the transaction was finishing.
+     if(!cloudRemote||cloudRemote.rev===expected||cloudRemote.rev===rev)cloudRemote=remote;
+   }else{cloudRemote=remote;cloudConflict=true;}
+ }catch(e){if(generation===cloudGeneration)cloudProblem=cloudError(e)}
+ finally{if(generation===cloudGeneration){cloudBusy=false;cloudRender();if(!cloudProblem&&!cloudConflict)cloudSchedule()}}
+}
+async function cloudChoose(mode){
+ if(!currentDisk()||(damaged&&mode!=='cloud'))return;
+ if(!cloudUser||!cloudConnected||!cloudReady||cloudBusy)return;
+ cloudProblem='';
+ if(mode==='cloud'){
+   if(!cloudRemote)return;
+   if(damaged||(currentHash()!==cloudRemote.hash&&cloudHasData())){
+    const erase=cloudHasData()&&!cloudHasData(cloudRemote.archive);
+    if(!await ask({title:erase?'Svuotare l’archivio locale?':'Usare la copia cloud?',subject:['Archivio cloud',archiveCounts(cloudRemote.archive)],message:repairNotice()+'I dati nel cloud sostituiranno quelli su questo dispositivo. Esporta prima una copia locale.',action:'Usa il cloud',danger:true,erase,icon:'reset'}))return;
+    if(!cloudUser||!cloudConnected||!cloudReady||cloudBusy||!cloudRemote){notify('Cloud non disponibile. Riprova dopo la sincronizzazione.');return}
+   }
+   try{cloudApplyRemote(cloudRemote,damaged)}catch(e){cloudProblem=cloudError(e)}cloudRender();return
+ }
+ if(cloudRemote&&currentHash()!==cloudRemote.hash){
+  const erase=!cloudHasData()&&cloudHasData(cloudRemote.archive);
+  if(!await ask({title:erase?'Svuotare l’archivio cloud?':'Sostituire la copia cloud?',subject:['Su questo dispositivo',archiveCounts(state)],message:(erase?'Questo dispositivo è vuoto. I dati attuali del cloud verranno eliminati. ':'La copia locale sostituirà quella cloud. ')+'Gli altri dispositivi riceveranno questa versione. Esporta prima entrambe le copie.',action:erase?'Svuota cloud':'Sostituisci',danger:true,erase,icon:'reset'}))return;
+  if(!cloudUser||!cloudConnected||!cloudReady||cloudBusy||!cloudRemote){notify('Cloud non disponibile. Riprova dopo la sincronizzazione.');return}
+ }
+ if(diskRaw===null&&!save(state,true))return;
+ if(cloudRemote&&currentHash()===cloudRemote.hash){cloudSetBase(cloudRemote.rev,cloudRemote.hash);cloudConflict=false;cloudRender();return}
+ cloudWrite(cloudRemote?.rev||null)
+}
+function cloudDetach(){historyReset();for(const stop of cloudUnsub){try{stop()}catch(e){}}cloudUnsub=[];cloudRef=null;cloudRemote=null;cloudReady=false;cloudConnected=false;cloudConflict=false;cloudBusy=false;clearTimeout(cloudTimer)}
+function cloudAttach(user){
+ cloudGeneration++;cloudDetach();cloudUser=user;cloudProblem='';
+ if(!user){cloudRender();return}
+ let db=cloudApi.dbm,gen=cloudGeneration;cloudRef=db.ref(cloudApi.db,'users/'+user.uid+'/archive');
+ cloudUnsub.push(db.onValue(db.ref(cloudApi.db,'.info/connected'),s=>{if(gen!==cloudGeneration)return;cloudConnected=s.val()===true;if(cloudConnected){cloudProblem='';cloudSchedule()}cloudRender()}));
+ historyAttach();
+ cloudUnsub.push(db.onValue(cloudRef,s=>{if(gen!==cloudGeneration)return;try{cloudRemote=cloudRead(s.val());cloudReady=true;cloudProblem='';cloudRender();cloudSchedule()}catch(e){cloudReady=false;cloudProblem=cloudError(e);cloudRender()}},e=>{if(gen!==cloudGeneration)return;cloudReady=false;cloudProblem=cloudError(e);cloudRender()}));
+ cloudRender()
+}
+async function cloudInit(){
+ if(!cloudConfig||cloudApi||cloudStarting||blocked)return;cloudStarting=true;cloudProblem='';cloudRender();
+ try{
+   const root='https://www.gstatic.com/firebasejs/'+CLOUD_SDK+'/';
+   const [app,auth,dbm]=await Promise.all([import(root+'firebase-app.js'),import(root+'firebase-auth.js'),import(root+'firebase-database.js')]);
+   let instance=app.initializeApp(cloudConfig,'StringLab'),a=auth.getAuth(instance),db=dbm.getDatabase(instance);
+   cloudApi={auth,a,dbm,db};auth.onAuthStateChanged(a,cloudAttach,e=>{cloudProblem=cloudError(e);cloudRender()});
+ }catch(e){cloudProblem='Firebase non disponibile: '+cloudError(e)}finally{cloudStarting=false;cloudRender()}
+}
+function cloudInstall(){
+ cloudSaveHook=cloudLocalSaved;
+ let c=cloudLocal(CLOUD_CFG,CLOUD_DEFAULT);try{cloudConfig=cloudParseConfig(JSON.stringify(c||CLOUD_DEFAULT))}catch(e){cloudConfig=cloudParseConfig(JSON.stringify(CLOUD_DEFAULT))}
+ let m=diskRaw!==null&&!damaged?cloudLocal(CLOUD_META,null):null;if(m&&m.owner&&m.rev&&m.hash&&typeof m.owner==='string'&&typeof m.rev==='string'&&typeof m.hash==='string')cloudMeta=m;
+ if(cloudConfig)$('cloudConfigInput').value=JSON.stringify(cloudConfig,null,2);
+ $('cloudSaveConfig').onclick=async()=>{if(!currentDisk())return;try{let next=cloudParseConfig($('cloudConfigInput').value);if(cloudConfig&&JSON.stringify(next)!==JSON.stringify(cloudConfig)&&!await ask({title:'Cambiare progetto Firebase?',message:'Il collegamento cloud userà il nuovo progetto. La copia locale resterà sul dispositivo.',action:'Cambia'}))return;localStorage.setItem(CLOUD_CFG,JSON.stringify(next));if(cloudApi){location.reload();return}cloudConfig=next;cloudConfigOpen=false;cloudInit();cloudRender()}catch(e){cloudProblem=cloudError(e);cloudRender()}};
+ $('cloudEditConfig').onclick=()=>{cloudConfigOpen=!cloudConfigOpen;cloudRender()};
+ $('cloudLoginForm').addEventListener('submit',async e=>{e.preventDefault();if(!cloudApi)await cloudInit();if(!cloudApi||blocked){$('cloudPassword').value='';return}try{cloudProblem='';await cloudApi.auth.signInWithEmailAndPassword(cloudApi.a,$('cloudEmail').value.trim(),$('cloudPassword').value)}catch(e){cloudProblem=cloudError(e);cloudRender()}finally{$('cloudPassword').value=''}});
+ $('cloudSignOut').onclick=async()=>{if(cloudDirty()&&!await ask({title:'Uscire dall’account?',message:'Ci sono modifiche da sincronizzare. Resteranno su questo dispositivo fino al prossimo accesso.',action:'Esci'}))return;try{await cloudApi.auth.signOut(cloudApi.a)}catch(e){cloudProblem=cloudError(e);cloudRender()}};
+ $('cloudDownload').onclick=()=>{if(cloudReady&&cloudRemote)download(new Blob([cloudRemote.payload],{type:'application/json'}),'StringLab-cloud-'+today()+'.json')};
+ $('cloudUseLocal').onclick=()=>cloudChoose('local');$('cloudUseRemote').onclick=()=>cloudChoose('cloud');
+ $('cloudSyncNow').onclick=()=>{cloudProblem='';cloudReconcile()};$('cloudRetry').onclick=()=>{cloudProblem='';if(!cloudApi)cloudInit();else if(cloudUser)cloudAttach(cloudUser);else cloudRender()};
+ $('changeActions').addEventListener('close',cloudSchedule);$('editor').addEventListener('close',cloudSchedule);$('detailsDialog').addEventListener('close',cloudSchedule);$('historyRefresh').onclick=()=>{historyAttach();cloudSchedule()};setInterval(historyMaybeBackup,60000);
+ window.addEventListener('online',()=>{if(!cloudApi&&cloudConfig)cloudInit();else cloudSchedule()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudSchedule()});
+ cloudRender();if(cloudConfig)cloudInit()
+}
+// Daily immutable snapshots. Only small metadata is listened to; photos download on demand.
+let historyIndex={},historyReady=false,historyBusy=false,historyProblem='',historyStop=null,historyAttempt=0;
+function historyRoot(){return 'users/'+cloudUser.uid+'/history'}
+function historyReset(){if(historyStop)try{historyStop()}catch(e){}historyStop=null;historyIndex={};historyReady=false;historyBusy=false;historyProblem='';historyAttempt=0}
+function historyDates(){return Object.keys(historyIndex).filter(d=>goodDate(d)&&historyIndex[d]&&typeof historyIndex[d].rev==='string').sort((a,b)=>b.localeCompare(a))}
+function historySnapshotIndex(raw){let result={};for(const [date,v] of Object.entries(raw||{}))if(goodDate(date)&&v&&typeof v.rev==='string')result[date]=v;return result}
+function historyRender(){
+ const active=!!cloudUser&&cloudBound(),dates=historyDates();
+ $('historyStatus').textContent=!active?'Accedi e collega il tuo archivio per attivare i backup giornalieri.':historyProblem||(!cloudConnected?'Offline · backup disponibili al prossimo collegamento':historyBusy?'Backup in corso…':!historyReady?'Controllo della cronologia…':dates.length?'Ultimi '+dates.length+' backup giornalieri disponibili':'Il primo backup verrà creato dopo la sincronizzazione.');
+ $('historyStatus').className='cloud-status '+(historyProblem?'cloud-bad':active&&historyReady&&dates.length?'cloud-good':'');
+ const can=active&&cloudConnected&&historyReady&&!historyBusy&&!cloudBusy;
+ $('historyRefresh').disabled=!active||!cloudConnected||historyBusy||cloudBusy;
+ $('historyList').innerHTML=dates.slice(0,7).map(d=>{let v=historyIndex[d];return '<div class="history-row"><div><strong>'+fmt(d)+'</strong><div class="history-counts">'+Number(v.guitars||0)+' chitarre · '+Number(v.strings||0)+' mute · '+Number(v.changes||0)+' registrazioni</div></div><div class="inline"><button type="button" class="iconbtn" data-action="download-backup" data-id="'+d+'" '+(can?'':'disabled')+'>Scarica JSON</button><button type="button" class="secondary" data-action="restore-backup" data-id="'+d+'" '+(can&&aligned()?'':'disabled')+'>Ripristina</button></div></div>'}).join('')
+}
+function historyAttach(){
+ if(historyStop)try{historyStop()}catch(e){}historyStop=null;historyReady=false;historyProblem='';historyAttempt=0;
+ if(!cloudUser||!cloudApi)return;
+ let generation=cloudGeneration,db=cloudApi.dbm;
+ historyStop=db.onValue(db.ref(cloudApi.db,historyRoot()+'/index'),s=>{if(generation!==cloudGeneration)return;historyIndex=historySnapshotIndex(s.val());historyReady=true;historyProblem='';historyRender();historyMaybeBackup()},e=>{if(generation!==cloudGeneration)return;historyReady=false;historyProblem='Cronologia non disponibile: pubblica le nuove regole Firebase e riprova.';historyRender()})
+}
+async function historyMaybeBackup(){
+ if(!cloudUser||!historyReady||historyBusy||!aligned()||!currentDisk())return;
+ const date=today(),dates=historyDates();if(dates.length<=7&&(dates.includes(date)||historyIndex[dates[0]]?.rev===cloudRemote.rev))return;
+ if(Date.now()-historyAttempt<30000||cloudMeta.rev!==cloudRemote.rev||cloudDirty())return;
+ const keep=[...new Set(historyIndex[dates[0]]?.rev===cloudRemote.rev?dates:[date,...dates])].sort((a,b)=>b.localeCompare(a)).slice(0,7),drop=dates.filter(d=>!keep.includes(d));
+ let db=cloudApi.dbm,payload=cloudRemote.payload,revision=cloudRemote.rev,a=cloudRemote.archive,updates={};
+ if(!dates.includes(date)&&keep.includes(date)&&historyIndex[dates[0]]?.rev!==revision){
+   if(new TextEncoder().encode(payload).length>CLOUD_MAX){historyProblem='Archivio troppo grande per il backup cloud.';historyRender();return}
+   updates['snapshots/'+date]={schema:2,rev:revision,payload,updatedAt:db.serverTimestamp()};
+   updates['index/'+date]={rev:revision,guitars:a.chitarre.length,strings:a.corde.length,changes:a.cambi.length,updatedAt:db.serverTimestamp()}
+ }
+ for(const d of drop){updates['index/'+d]=null;updates['snapshots/'+d]=null}
+ if(!Object.keys(updates).length)return;
+ const generation=cloudGeneration,ref=db.ref(cloudApi.db,historyRoot());historyAttempt=Date.now();historyBusy=true;historyProblem='';historyRender();
+ try{await db.update(ref,updates)}
+ catch(e){if(generation===cloudGeneration&&(!historyDates().includes(date)||historyDates().length>7))historyProblem='Backup non riuscito: '+cloudError(e)}
+ finally{if(generation===cloudGeneration){historyBusy=false;historyRender()}}
+}
+async function historyRead(date,mode){
+ if(!cloudUser||!cloudBound()||!historyReady||!cloudConnected||historyBusy||cloudBusy||!historyDates().includes(date)||!currentDisk())return;
+ if(mode==='restore'&&(!aligned()||!currentDisk())){notify('Sincronizza le modifiche prima di ripristinare un backup.');return}
+ if(mode==='restore'){
+  const source=historyIndex[date],erase=cloudHasData()&&[source.guitars,source.strings,source.changes].every(n=>n===0);
+  if(!await ask({title:'Ripristinare il backup?',subject:['Backup del '+fmt(date),source.guitars+' chitarre · '+source.strings+' mute · '+source.changes+' registrazioni'],message:'L’intero archivio verrà sostituito anche sugli altri dispositivi. Esporta prima un backup JSON dei dati attuali.',action:'Ripristina',icon:'reset',danger:true,erase}))return;
+  if(!aligned()||historyBusy||!historyReady||historyIndex[date]?.rev!==source.rev){notify('Il backup o l’archivio è cambiato. Riprova.');return}
+ }
+ const generation=cloudGeneration,base=cloudMeta.rev,local=diskRaw,index=historyIndex[date],db=cloudApi.dbm;historyBusy=true;historyProblem='';historyRender();
+ try{
+  let snap=await db.get(db.ref(cloudApi.db,historyRoot()+'/snapshots/'+date));if(generation!==cloudGeneration)return;
+  let backup=cloudRead(snap.val());if(!backup)throw Error('Backup non trovato.');
+  if(backup.rev!==index.rev||historyIndex[date]?.rev!==index.rev||['guitars','strings','changes'].some((key,i)=>index[key]!==backup.archive[['chitarre','corde','cambi'][i]].length))throw Error('Il backup non corrisponde alla cronologia. Aggiorna la lista e riprova.');
+  if(mode==='download'){download(new Blob([JSON.stringify(storageCopy(backup.archive),null,2)],{type:'application/json'}),'StringLab-backup-'+date+'.json');notify('Backup scaricato.')}
+  else {
+   if(!aligned()||!currentDisk()||local!==diskRaw||base!==cloudMeta.rev||$('editor').open||$('detailsDialog').open||$('changeActions').open)throw Error('L’archivio è cambiato durante il recupero. Nessun dato sostituito. Riprova.');
+   const next={...backup.archive,metadata:{...state.metadata}};
+   if(!save(next))throw Error('Salvataggio locale non riuscito. Controlla lo spazio disponibile e lo stato dell’archivio.');
+   render();notify('Backup ripristinato. Attendi lo stato Sincronizzato.');
+  }
+ }catch(e){if(generation===cloudGeneration)historyProblem=cloudError(e)}
+ finally{if(generation===cloudGeneration){historyBusy=false;historyRender()}}
+}
+
+if(!blocked)startWriter();
+
+</script>
+</body></html>

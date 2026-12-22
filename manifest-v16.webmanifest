@@ -1,0 +1,22 @@
+{
+  "name": "StringLab",
+  "short_name": "StringLab",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#151413",
+  "theme_color": "#211f1d",
+  "icons": [
+    {
+      "src": "stringlab-mark-v16-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "stringlab-mark-v16.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
